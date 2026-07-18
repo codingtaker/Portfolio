@@ -1,0 +1,32 @@
+"use client";
+
+import { Moon, Sun, Languages } from "lucide-react";
+import { useApp } from "@/context/AppContext";
+
+export function ThemeToggle() {
+  const { theme, toggleTheme } = useApp();
+  const isDark = theme === "dark";
+  return (
+    <button
+      onClick={toggleTheme}
+      aria-label={isDark ? "Activer le mode clair" : "Activer le mode sombre"}
+      className="rounded-lg border border-border p-2 text-muted transition-colors hover:border-accent hover:text-fg"
+    >
+      {isDark ? <Sun size={18} /> : <Moon size={18} />}
+    </button>
+  );
+}
+
+export function LanguageToggle() {
+  const { locale, toggleLocale } = useApp();
+  return (
+    <button
+      onClick={toggleLocale}
+      aria-label="Changer de langue"
+      className="flex items-center gap-1.5 rounded-lg border border-border px-2.5 py-2 text-xs font-semibold text-muted transition-colors hover:border-accent hover:text-fg"
+    >
+      <Languages size={16} />
+      {locale === "fr" ? "EN" : "FR"}
+    </button>
+  );
+}

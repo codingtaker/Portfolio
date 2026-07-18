@@ -1,0 +1,28 @@
+name: Refresh portfolio projects
+
+# New GitHub projects already appear automatically within ~1 hour thanks to
+# Next.js ISR (revalidate: 3600). This workflow makes the refresh instant.
+#
+# Setup:
+#   1. Add repository secrets:
+#        SITE_URL          = https://your-domain.com
+#        REVALIDATE_SECRET = (same value as in Vercel env vars)
+#   2. Done — it pings your site on every push and every 6 hours.
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "0 */6 * * *"
+  workflow_dispatch:
+
+jobs:
+  revalidate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger on-demand revalidation
+        run: |
+          curl -fsS -X POST \
+            "${{ secrets.SITE_URL }}/api/revalidate?secret=${{ secrets.REVALIDATE_SECRET }}" \
+            && echo "Revalidation triggered." \
+            || echo "Revalidation request failed (check SITE_URL / REVALIDATE_SECRET)."
