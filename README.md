@@ -107,7 +107,3 @@ npm run type-check   # vérification TypeScript
 ## 📄 Licence
 
 Distribué sous licence **MIT** — voir [`LICENSE`](./LICENSE). Libre d'utilisation, modification et redistribution, y compris à des fins commerciales, en conservant l'avis de copyright.
-
----
-
-*L'ancien template statique est conservé dans `legacy-template/` (non utilisé) et peut être supprimé.*
