@@ -41,7 +41,11 @@ export function Contact() {
               >
                 <MessageCircle size={18} /> {pick(ui.contact.whatsapp, locale)}
               </a>
-              <a href={profile.resumeUrl} download className="btn-ghost">
+              <a
+                href={pick(profile.resume, locale)}
+                download={pick(profile.resumeFileName, locale)}
+                className="btn-ghost"
+              >
                 {pick(ui.contact.downloadCv, locale)} <ArrowUpRight size={18} />
               </a>
             </div>

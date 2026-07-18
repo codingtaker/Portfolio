@@ -62,7 +62,11 @@ export function Navbar() {
         <div className="flex items-center gap-2">
           <LanguageToggle />
           <ThemeToggle />
-          <a href={profile.resumeUrl} className="btn-primary hidden !py-2 sm:inline-flex" download>
+          <a
+            href={pick(profile.resume, locale)}
+            className="btn-primary hidden !py-2 sm:inline-flex"
+            download={pick(profile.resumeFileName, locale)}
+          >
             {pick(ui.nav.cv, locale)}
           </a>
           <button

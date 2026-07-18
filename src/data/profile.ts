@@ -23,7 +23,10 @@ export const profile = {
   phone: "+228 70 51 88 57 / +233 54 784 7766",
   whatsapp: "22870518857", // format international sans + ni espaces (pour wa.me)
   available: true,
-  resumeUrl: "/cv.pdf", // CV FR — version EN : /cv-en.pdf
+  resumeUrl: "/cv.pdf", // fallback (version FR)
+  // CV selon la langue : FR → /cv.pdf, EN → /cv-en.pdf (fichiers dans public/)
+  resume: { fr: "/cv.pdf", en: "/cv-en.pdf" } as L<string>,
+  resumeFileName: { fr: "CV_Benicio_ALLAGLO_FR.pdf", en: "CV_Benicio_ALLAGLO_EN.pdf" } as L<string>,
   avatar: "/assets/images/my-profil.png",
   siteIcon: "/assets/images/my-icon.png",
 

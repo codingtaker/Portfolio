@@ -97,7 +97,11 @@ export function Hero() {
             <Link href="/projects" className="btn-primary">
               {pick(ui.common.viewProjects, locale)} <ArrowRight size={18} />
             </Link>
-            <a href={profile.resumeUrl} download className="btn-ghost">
+            <a
+              href={pick(profile.resume, locale)}
+              download={pick(profile.resumeFileName, locale)}
+              className="btn-ghost"
+            >
               <Download size={18} /> {pick(ui.common.downloadCv, locale)}
             </a>
           </motion.div>
