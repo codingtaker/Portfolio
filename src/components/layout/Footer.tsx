@@ -19,7 +19,7 @@ export function Footer() {
             <span className="gradient-text">{profile.name}</span>
           </Link>
           <p className="mt-1 text-sm text-muted">
-            © {new Date().getFullYear()} {profile.name}. {pick(ui.footer.built, locale)}
+            © {new Date().getFullYear()} {profile.name}
           </p>
         </div>
 
