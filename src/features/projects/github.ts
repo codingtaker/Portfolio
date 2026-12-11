@@ -65,14 +65,9 @@ function normalize(repo: GitHubRepo): Project {
   };
 }
 
-/** Featured first, then by stars, then most recently updated. */
+/** Du plus récent au plus ancien, selon la date de création. */
 function sortProjects(projects: Project[]): Project[] {
-  return projects.sort((a, b) => {
-    if (a.featured !== b.featured) return a.featured ? -1 : 1;
-    if (a.order !== b.order) return a.order - b.order;
-    if (b.stars !== a.stars) return b.stars - a.stars;
-    return +new Date(b.updatedAt) - +new Date(a.updatedAt);
-  });
+  return projects.sort((a, b) => +new Date(b.createdAt) - +new Date(a.createdAt));
 }
 
 /**
@@ -113,8 +108,9 @@ export async function fetchProjects(): Promise<Project[]> {
   }
 }
 
+/** Vedettes : les dépôts GitHub les plus récents (les projets manuels n'ont pas de dépôt). */
 export async function fetchFeaturedProjects(limit = 6): Promise<Project[]> {
   const all = await fetchProjects();
-  const featured = all.filter((p) => p.featured);
-  return (featured.length > 0 ? featured : all).slice(0, limit);
+  const fromGitHub = all.filter((p) => p.repoUrl);
+  return (fromGitHub.length > 0 ? fromGitHub : all).slice(0, limit);
 }

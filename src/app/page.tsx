@@ -17,7 +17,7 @@ export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 export default async function HomePage() {
   // V2 — les projets vedettes alimentent à la fois l'anneau du hero et la section projets.
-  const [featured, projects] = await Promise.all([fetchFeaturedProjects(8), fetchProjects()]);
+  const [featured, projects] = await Promise.all([fetchFeaturedProjects(6), fetchProjects()]);
 
   return (
     <>
