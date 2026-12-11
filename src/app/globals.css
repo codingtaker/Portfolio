@@ -45,7 +45,7 @@
     transition: background-color 0.3s ease, color 0.3s ease;
   }
   ::selection {
-    @apply bg-accent/40 text-fg;
+    @apply bg-ember/40 text-fg;
   }
   ::-webkit-scrollbar {
     width: 10px;
@@ -75,13 +75,61 @@
     @apply inline-flex items-center rounded-full border border-border bg-bg-soft px-3 py-1 text-xs font-medium text-muted;
   }
   .btn {
-    @apply inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent;
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-semibold transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-ember;
   }
+  /* V2 — CTA principal en orange braise. */
   .btn-primary {
-    @apply btn bg-accent text-white shadow-glow hover:bg-accent-soft hover:shadow-glow;
+    @apply btn bg-ember text-white shadow-ember hover:-translate-y-0.5 hover:bg-ember-soft;
   }
   .btn-ghost {
-    @apply btn border border-border bg-transparent text-fg hover:border-accent hover:bg-bg-soft;
+    @apply btn border border-border bg-transparent text-fg hover:border-ember hover:bg-bg-soft;
+  }
+
+  /* ---------- V2 : design tokens « Manga × 3D » ---------- */
+
+  /* Grand titre condensé, style affiche. */
+  .title-display {
+    @apply font-display uppercase leading-[0.95] tracking-tight;
+  }
+  /* Texte en dégradé orange (accent principal). */
+  .ember-text {
+    @apply bg-gradient-to-r from-ember via-ember-soft to-ember-glow bg-clip-text text-transparent;
+  }
+  /* Petit libellé numéroté « 01 — PROJETS ». */
+  .eyebrow {
+    @apply font-mono text-xs font-medium uppercase tracking-[0.25em] text-ember;
+  }
+  /* Panneau en verre dépoli. */
+  .glass {
+    @apply border border-fg/10 bg-bg-card/60 backdrop-blur-md;
+  }
+  /* Carte à coins coupés (haut-gauche + bas-droit). */
+  .cut-card {
+    clip-path: polygon(16px 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%, 0 16px);
+  }
+  /* Texte vertical décoratif (katakana, mots-clés). */
+  .vertical-text {
+    writing-mode: vertical-rl;
+    text-orientation: upright;
+    letter-spacing: 0.3em;
+  }
+}
+
+@layer utilities {
+  /* Lignes de vitesse manga (à poser en arrière-plan d'un bloc). */
+  .speed-lines {
+    background-image: repeating-conic-gradient(
+      from 0deg at 50% 50%,
+      rgb(var(--fg) / 0.05) 0deg 1.2deg,
+      transparent 1.2deg 9deg
+    );
+    -webkit-mask-image: radial-gradient(circle at center, transparent 22%, #000 70%);
+    mask-image: radial-gradient(circle at center, transparent 22%, #000 70%);
+  }
+  /* Trame de points (halftone) discrète. */
+  .halftone {
+    background-image: radial-gradient(rgb(var(--fg) / 0.08) 1px, transparent 1.2px);
+    background-size: 10px 10px;
   }
 }
 
