@@ -27,7 +27,7 @@ export const manualProjects: Project[] = [
     stars: 0,
     forks: 0,
     updatedAt: now,
-    createdAt: now,
+    createdAt: "2025-06-01T00:00:00.000Z", // juin 2025 (jour approximatif)
     featured: true,
     order: 10,
     tech: ["AI / ML"],
@@ -49,7 +49,7 @@ export const manualProjects: Project[] = [
     stars: 0,
     forks: 0,
     updatedAt: now,
-    createdAt: now,
+    createdAt: "2024-01-01T00:00:00.000Z", // 2024 (mois inconnu)
     featured: true,
     order: 11,
     tech: ["AI / ML"],

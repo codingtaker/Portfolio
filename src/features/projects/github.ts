@@ -59,6 +59,7 @@ function normalize(repo: GitHubRepo): Project {
     createdAt: repo.created_at,
     featured: override.featured ?? repo.stargazers_count >= 3,
     order: override.order ?? 999,
+    excludeFromFeatured: override.excludeFromFeatured ?? false,
     tech: Array.from(tech),
     domain: override.domain ?? deriveDomain(repo),
     type: override.type ?? deriveType(repo),
@@ -111,6 +112,6 @@ export async function fetchProjects(): Promise<Project[]> {
 /** Vedettes : les dépôts GitHub les plus récents (les projets manuels n'ont pas de dépôt). */
 export async function fetchFeaturedProjects(limit = 6): Promise<Project[]> {
   const all = await fetchProjects();
-  const fromGitHub = all.filter((p) => p.repoUrl);
+  const fromGitHub = all.filter((p) => p.repoUrl && !p.excludeFromFeatured);
   return (fromGitHub.length > 0 ? fromGitHub : all).slice(0, limit);
 }

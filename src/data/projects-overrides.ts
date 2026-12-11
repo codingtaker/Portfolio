@@ -12,6 +12,9 @@ import type { ProjectOverride } from "@/features/projects/types";
  * since the categorizer reads those automatically. Use overrides for polish.
  */
 export const projectOverrides: Record<string, ProjectOverride> = {
+  // Le dépôt de ce site : visible dans Projets, pas dans les vedettes.
+  Portfolio: { excludeFromFeatured: true },
+
   Ia_ideas: {
     title: "IA·Ideas : Idées de startups IA pour l'Afrique",
     description:
