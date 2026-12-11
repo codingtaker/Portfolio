@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
 import Link from "next/link";
 import { ArrowRight, ChevronLeft, ChevronRight, ExternalLink, Github } from "lucide-react";
+import { projectText } from "@/features/projects/text";
 import type { Project } from "@/features/projects/types";
 import { ProjectPreview } from "@/components/projects/ProjectPreview";
 import { CutCard } from "@/components/ui/CutCard";
@@ -131,7 +132,7 @@ export function FeaturedCarousel({ projects }: { projects: Project[] }) {
                   </ArrowButton>
                   <p aria-live={autoplay ? "off" : "polite"} className="min-w-16 text-center font-mono text-sm text-muted">
                     <span className="font-semibold text-ember">{active + 1}</span> / {count}
-                    <span className="sr-only"> {projects[active].title}</span>
+                    <span className="sr-only"> {projectText(projects[active], locale).title}</span>
                   </p>
                   <ArrowButton label={pick(ui.projects.next, locale)} onClick={() => go(1)}>
                     <ChevronRight size={20} />
@@ -204,10 +205,10 @@ function Slide({
           <p className="font-mono text-xs uppercase tracking-wider text-ember">
             {pick(typeLabels[project.type], locale)} · {pick(domainLabels[project.domain], locale)}
           </p>
-          <h3 className="mt-2 text-xl font-bold leading-snug sm:text-2xl">{project.title}</h3>
+          <h3 className="mt-2 text-xl font-bold leading-snug sm:text-2xl">{projectText(project, locale).title}</h3>
           <div className="mt-3 flex-1">
             <p className="line-clamp-4 text-sm leading-relaxed text-muted sm:line-clamp-3">
-              {project.description}
+              {projectText(project, locale).description}
             </p>
           </div>
 
@@ -260,7 +261,7 @@ function Slide({
         <button
           type="button"
           tabIndex={-1}
-          aria-label={project.title}
+          aria-label={projectText(project, locale).title}
           onClick={onSelect}
           className="absolute inset-0 cursor-pointer"
         />

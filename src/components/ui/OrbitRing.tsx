@@ -3,6 +3,8 @@
 import Image from "next/image";
 import { useEffect, useRef } from "react";
 import type { Project } from "@/features/projects/types";
+import { projectText } from "@/features/projects/text";
+import { useApp } from "@/context/AppContext";
 
 /**
  * V2 — Hero « Orbit » : l'avatar au centre, un anneau de cartes projets qui
@@ -237,13 +239,14 @@ export function OrbitRing({
 const hrefOf = (project: Project) => project.liveUrl ?? project.repoUrl ?? "/projects";
 
 function CardText({ project }: { project: Project }) {
+  const { locale } = useApp();
   return (
     <>
       <span className="block truncate font-mono text-[10px] font-semibold uppercase tracking-wider text-ember">
         {project.tech[0] ?? project.domain}
       </span>
       <span className="mt-0.5 line-clamp-2 text-sm font-semibold leading-snug text-fg md:text-xs lg:text-sm">
-        {project.title}
+        {projectText(project, locale).title}
       </span>
     </>
   );

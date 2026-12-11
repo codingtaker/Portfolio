@@ -1,6 +1,7 @@
 "use client";
 
 import { Star, GitFork, ExternalLink, Github } from "lucide-react";
+import { projectText } from "@/features/projects/text";
 import type { Project } from "@/features/projects/types";
 import { CutCard } from "@/components/ui/CutCard";
 import { ProjectPreview } from "./ProjectPreview";
@@ -22,6 +23,7 @@ interface ProjectCardProps {
 
 export function ProjectCard({ project, priority, as: Heading = "h3" }: ProjectCardProps) {
   const { locale } = useApp();
+  const { title, description } = projectText(project, locale);
 
   return (
     <article className="group h-full transition-transform duration-300 hover:-translate-y-1">
@@ -36,11 +38,11 @@ export function ProjectCard({ project, priority, as: Heading = "h3" }: ProjectCa
           <p className="truncate font-mono text-[11px] uppercase tracking-wider text-ember">
             {pick(typeLabels[project.type], locale)} · {pick(domainLabels[project.domain], locale)}
           </p>
-          <Heading className="mt-2 line-clamp-2 text-lg font-semibold leading-snug" title={project.title}>
-            {project.title}
+          <Heading className="mt-2 line-clamp-2 text-lg font-semibold leading-snug" title={title}>
+            {title}
           </Heading>
           <div className="mt-2 flex-1">
-            <p className="line-clamp-3 text-sm text-muted">{project.description}</p>
+            <p className="line-clamp-3 text-sm text-muted">{description}</p>
           </div>
 
           <div className="mt-4 flex flex-wrap gap-1.5">
@@ -76,7 +78,7 @@ export function ProjectCard({ project, priority, as: Heading = "h3" }: ProjectCa
                   href={project.repoUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label={`${project.title} · GitHub`}
+                  aria-label={`${title} · GitHub`}
                   className={ICON_LINK}
                 >
                   <Github size={16} />
@@ -87,7 +89,7 @@ export function ProjectCard({ project, priority, as: Heading = "h3" }: ProjectCa
                   href={project.liveUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label={`${project.title} · ${pick(ui.projects.demo, locale)}`}
+                  aria-label={`${title} · ${pick(ui.projects.demo, locale)}`}
                   className={ICON_LINK}
                 >
                   <ExternalLink size={16} />
