@@ -1,69 +1,111 @@
 "use client";
 
+import { useRef } from "react";
+import { motion, useReducedMotion, useScroll } from "framer-motion";
 import { Briefcase, GraduationCap } from "lucide-react";
+import type { LucideIcon } from "lucide-react";
 import { experience, education, type TimelineItem } from "@/data/experience";
+import { CutCard } from "@/components/ui/CutCard";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { SectionReveal } from "@/components/ui/SectionReveal";
 import { useApp } from "@/context/AppContext";
 import { ui } from "@/i18n/ui";
-import { pick, type Locale } from "@/i18n/config";
+import { pick } from "@/i18n/config";
 
-function Timeline({ items, locale }: { items: TimelineItem[]; locale: Locale }) {
-  return (
-    <div className="relative space-y-8 border-l border-border pl-8">
-      {items.map((item, i) => (
-        <SectionReveal key={`${pick(item.title, "en")}-${i}`} delay={i * 0.06}>
-          <div className="relative">
-            <span className="absolute -left-[41px] top-1 h-4 w-4 rounded-full border-2 border-accent bg-bg" />
-            <span className="font-mono text-xs text-accent-glow">
-              {pick(item.period, locale)}
-            </span>
-            <h4 className="mt-1 text-lg font-semibold">{pick(item.title, locale)}</h4>
-            <p className="text-sm text-muted">{item.organization}</p>
-            <p className="mt-2 text-sm text-muted">{pick(item.description, locale)}</p>
-            {item.tags && (
-              <div className="mt-3 flex flex-wrap gap-2">
-                {pick(item.tags, locale).map((t) => (
-                  <span key={t} className="chip">
-                    {t}
-                  </span>
-                ))}
-              </div>
-            )}
-          </div>
-        </SectionReveal>
-      ))}
-    </div>
-  );
-}
-
+/** V2 : parcours en timeline, dates à gauche, rail qui se remplit au défilement. */
 export function Experience() {
   const { locale } = useApp();
 
   return (
-    <section id="experience" className="container-page scroll-mt-24 py-24">
+    <section id="experience" className="container-page scroll-mt-16 py-24">
       <SectionHeading
         eyebrow={pick(ui.experience.eyebrow, locale)}
         title={pick(ui.experience.title, locale)}
         subtitle={pick(ui.experience.subtitle, locale)}
       />
 
-      <div className="mt-12 grid gap-12 lg:grid-cols-2">
-        <div>
-          <div className="mb-6 flex items-center gap-2 text-accent-glow">
-            <Briefcase size={18} />
-            <h3 className="font-semibold">{pick(ui.experience.experienceCol, locale)}</h3>
-          </div>
-          <Timeline items={experience} locale={locale} />
-        </div>
-        <div>
-          <div className="mb-6 flex items-center gap-2 text-accent-glow">
-            <GraduationCap size={18} />
-            <h3 className="font-semibold">{pick(ui.experience.educationCol, locale)}</h3>
-          </div>
-          <Timeline items={education} locale={locale} />
-        </div>
-      </div>
+      <Timeline
+        icon={Briefcase}
+        title={pick(ui.experience.experienceCol, locale)}
+        items={experience}
+      />
+      <Timeline
+        icon={GraduationCap}
+        title={pick(ui.experience.educationCol, locale)}
+        items={education}
+      />
     </section>
+  );
+}
+
+function Timeline({
+  icon: Icon,
+  title,
+  items,
+}: {
+  icon: LucideIcon;
+  title: string;
+  items: TimelineItem[];
+}) {
+  const { locale } = useApp();
+  const reduce = useReducedMotion();
+  const listRef = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: listRef,
+    offset: ["start 60%", "end 60%"],
+  });
+
+  return (
+    <div className="mt-14">
+      <h3 className="flex items-center gap-3 text-lg font-semibold">
+        <span className="grid h-10 w-10 place-items-center rounded-full border border-ember/60 text-ember">
+          <Icon size={18} />
+        </span>
+        {title}
+      </h3>
+
+      {/* Le rail passe au centre de l'icône sur mobile, après les dates sur grand écran. */}
+      <div ref={listRef} className="relative mt-6 pb-2 [--rail:19px] md:[--rail:200px]">
+        <div aria-hidden="true" className="absolute inset-y-0 left-[--rail] w-0.5 bg-border">
+          <motion.div
+            className="h-full origin-top bg-gradient-to-b from-ember to-ember-soft"
+            style={{ scaleY: reduce ? 1 : scrollYProgress }}
+          />
+        </div>
+
+        <ol className="space-y-6">
+          {items.map((item) => (
+            <li key={item.title.en} className="relative pl-12 md:pl-[240px]">
+              <span
+                aria-hidden="true"
+                className="absolute left-[calc(var(--rail)-6px)] top-[3px] h-3.5 w-3.5 rotate-45 border-2 border-ember bg-bg md:top-6"
+              />
+              {/* relative : les dates se placent par rapport à ce bloc, animé ou non. */}
+              <SectionReveal className="relative">
+                <p className="mb-2 font-mono text-sm text-ember md:absolute md:left-[-240px] md:top-5 md:mb-0 md:w-[176px] md:text-right">
+                  {pick(item.period, locale)}
+                </p>
+                <CutCard className="hover:bg-ember/70" innerClassName="p-5 sm:p-6">
+                  <h4 className="text-lg font-semibold">{pick(item.title, locale)}</h4>
+                  <p className="mt-0.5 text-sm font-medium text-muted">{item.organization}</p>
+                  <p className="mt-3 text-sm leading-relaxed text-muted">
+                    {pick(item.description, locale)}
+                  </p>
+                  {item.tags && (
+                    <ul className="mt-4 flex flex-wrap gap-2">
+                      {pick(item.tags, locale).map((tag) => (
+                        <li key={tag} className="chip">
+                          {tag}
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </CutCard>
+              </SectionReveal>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </div>
   );
 }

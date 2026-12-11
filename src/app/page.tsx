@@ -1,6 +1,7 @@
 import { Hero } from "@/components/sections/Hero";
 import { About } from "@/components/sections/About";
-import { Skills } from "@/components/sections/Skills";
+import { SkillPanels } from "@/components/sections/SkillPanels";
+import { StatsMarquee } from "@/components/sections/StatsMarquee";
 import { Experience } from "@/components/sections/Experience";
 import { FeaturedCarousel } from "@/components/sections/FeaturedCarousel";
 import { ExploreProjects } from "@/components/sections/ExploreProjects";
@@ -17,13 +18,14 @@ export default async function HomePage() {
   return (
     <>
       <Hero projects={featured} />
+      <StatsMarquee />
       {/* V2 — les projets passent avant le parcours. */}
       <div id="projects" className="scroll-mt-16">
         <FeaturedCarousel projects={featured} />
         <ExploreProjects projects={projects} facets={buildFacets(projects)} />
       </div>
       <About />
-      <Skills />
+      <SkillPanels />
       <Experience />
       <Contact />
     </>
