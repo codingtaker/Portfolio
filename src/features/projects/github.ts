@@ -60,6 +60,7 @@ function normalize(repo: GitHubRepo): Project {
     featured: override.featured ?? repo.stargazers_count >= 3,
     order: override.order ?? 999,
     excludeFromFeatured: override.excludeFromFeatured ?? false,
+    en: override.en,
     tech: Array.from(tech),
     domain: override.domain ?? deriveDomain(repo),
     type: override.type ?? deriveType(repo),

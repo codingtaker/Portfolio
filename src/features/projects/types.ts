@@ -52,6 +52,12 @@ export interface GitHubRepo {
   created_at: string;
 }
 
+/** Textes anglais facultatifs ; sans eux, le site affiche le français. */
+export interface ProjectEnText {
+  title?: string;
+  description?: string;
+}
+
 /** Normalized project used across the UI. */
 export interface Project {
   id: number;
@@ -73,6 +79,8 @@ export interface Project {
   order: number;
   /** Jamais dans les vedettes (ex. le dépôt de ce site). */
   excludeFromFeatured?: boolean;
+  /** Version anglaise du titre et de la description. */
+  en?: ProjectEnText;
   tech: TechCategory[];
   domain: DomainCategory;
   type: ProjectType;
@@ -101,4 +109,6 @@ export interface ProjectOverride {
   hidden?: boolean;
   /** Garde le dépôt dans la liste des projets, mais jamais dans les vedettes. */
   excludeFromFeatured?: boolean;
+  /** Version anglaise du titre et de la description. */
+  en?: ProjectEnText;
 }

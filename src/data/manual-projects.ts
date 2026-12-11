@@ -18,6 +18,11 @@ export const manualProjects: Project[] = [
     title: "AlexaAssurance : Assistante vocale IA",
     description:
       "Assistante vocale IA pour le secteur de l'assurance : elle répond aux appels, renseigne les clients et qualifie les demandes en langage naturel (Vapi).",
+    en: {
+      title: "AlexaAssurance: AI voice assistant",
+      description:
+        "AI voice assistant for the insurance sector: it answers calls, informs customers and qualifies requests in natural language (Vapi).",
+    },
     repoUrl: null,
     liveUrl:
       "https://vapi.ai?demo=true&shareKey=4a092543-ade8-4187-a58a-c54560ba3e8e&assistantId=c1183041-67e2-4064-a679-add1c8e1f0fb",
@@ -40,6 +45,11 @@ export const manualProjects: Project[] = [
     title: "Pauline v1 : Réceptionniste vocale IA (CorndGood)",
     description:
       "Réceptionniste vocale IA pour CorndGood : accueil téléphonique automatisé, prise d'informations et orientation des appels en langage naturel (Vapi).",
+    en: {
+      title: "Pauline v1: AI voice receptionist (CorndGood)",
+      description:
+        "AI voice receptionist for CorndGood: automated phone reception, information gathering and call routing in natural language (Vapi).",
+    },
     repoUrl: null,
     liveUrl:
       "https://vapi.ai?demo=true&shareKey=4a092543-ade8-4187-a58a-c54560ba3e8e&assistantId=fe4ac15b-c4f3-4b4a-8a65-bb0d793d9779",

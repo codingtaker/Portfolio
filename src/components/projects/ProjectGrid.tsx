@@ -36,7 +36,7 @@ export function ProjectGrid({ projects, facets, initialCount }: ProjectGridProps
     const q = query.trim().toLowerCase();
     return projects.filter(
       (p) =>
-        (!q || p.title.toLowerCase().includes(q) || p.description.toLowerCase().includes(q)) &&
+        (!q || [p.title, p.description, p.en?.title ?? "", p.en?.description ?? ""].some((s) => s.toLowerCase().includes(q))) &&
         (active === ALL || valuesOf(p, kind).includes(active))
     );
   }, [projects, query, active, kind]);
