@@ -1,24 +1,18 @@
 "use client";
 
-import type { Project } from "@/features/projects/types";
+import type { Project, ProjectFacets } from "@/features/projects/types";
 import { ProjectGrid } from "./ProjectGrid";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { useApp } from "@/context/AppContext";
 import { ui } from "@/i18n/ui";
 import { pick } from "@/i18n/config";
 
-interface Facets {
-  tech: string[];
-  domain: string[];
-  type: string[];
-}
-
 export function ProjectsView({
   projects,
   facets,
 }: {
   projects: Project[];
-  facets: Facets;
+  facets: ProjectFacets;
 }) {
   const { locale } = useApp();
 

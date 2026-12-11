@@ -1,4 +1,5 @@
-import type { Locale } from "./config";
+import type { DomainCategory, ProjectType } from "@/features/projects/types";
+import type { L, Locale } from "./config";
 
 // UI / chrome strings (labels, buttons, section headings).
 export const ui = {
@@ -41,6 +42,14 @@ export const ui = {
       fr: "Synchronisés automatiquement depuis mon GitHub, toujours à jour.",
       en: "Automatically synced from my GitHub, always up to date.",
     },
+    carousel: { fr: "carrousel", en: "carousel" },
+    previous: { fr: "Projet précédent", en: "Previous project" },
+    next: { fr: "Projet suivant", en: "Next project" },
+    demo: { fr: "Voir la démo", en: "Live demo" },
+    code: { fr: "Code GitHub", en: "GitHub code" },
+    exploreEyebrow: { fr: "Explorer", en: "Explore" },
+    exploreTitle: { fr: "Tous mes projets", en: "All my projects" },
+    showMore: { fr: "Afficher plus", en: "Show more" },
     allProjects: { fr: "Tous les projets", en: "All projects" },
     pageEyebrow: { fr: "Portfolio", en: "Portfolio" },
     pageTitle: { fr: "Tous les projets", en: "All projects" },
@@ -56,7 +65,6 @@ export const ui = {
     search: { fr: "Rechercher un projet...", en: "Search projects..." },
     countOne: { fr: "projet", en: "project" },
     countMany: { fr: "projets", en: "projects" },
-    featured: { fr: "Vedette", en: "Featured" },
     updated: { fr: "Mis à jour", en: "Updated" },
     noMatch: {
       fr: "Aucun projet ne correspond à ce filtre pour le moment.",
@@ -92,6 +100,28 @@ export const ui = {
     darkMode: { fr: "Mode sombre", en: "Dark mode" },
   },
 } as const;
+
+/** Libellés des catégories de projets (les valeurs internes restent en anglais). */
+export const domainLabels: Record<DomainCategory, L<string>> = {
+  "Artificial Intelligence": { fr: "Intelligence artificielle", en: "Artificial Intelligence" },
+  Education: { fr: "Éducation", en: "Education" },
+  FinTech: { fr: "FinTech", en: "FinTech" },
+  Business: { fr: "Business", en: "Business" },
+  Productivity: { fr: "Productivité", en: "Productivity" },
+  SaaS: { fr: "SaaS", en: "SaaS" },
+  Healthcare: { fr: "Santé", en: "Healthcare" },
+  "Data Engineering": { fr: "Data Engineering", en: "Data Engineering" },
+  "Web / General": { fr: "Web / Général", en: "Web / General" },
+};
+
+export const typeLabels: Record<ProjectType, L<string>> = {
+  Personal: { fr: "Personnel", en: "Personal" },
+  Freelance: { fr: "Freelance", en: "Freelance" },
+  "Open Source": { fr: "Open source", en: "Open source" },
+  Academic: { fr: "Académique", en: "Academic" },
+  Startup: { fr: "Startup", en: "Startup" },
+  Professional: { fr: "Professionnel", en: "Professional" },
+};
 
 type Dict = typeof ui;
 

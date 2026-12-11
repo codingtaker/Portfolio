@@ -1,10 +1,10 @@
 export * from "./types";
 export { fetchProjects, fetchFeaturedProjects } from "./github";
 
-import type { Project } from "./types";
+import type { Project, ProjectFacets } from "./types";
 
 /** Build the unique, sorted lists of filter values present in the data set. */
-export function buildFacets(projects: Project[]) {
+export function buildFacets(projects: Project[]): ProjectFacets {
   const tech = new Set<string>();
   const domain = new Set<string>();
   const type = new Set<string>();

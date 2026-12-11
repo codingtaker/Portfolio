@@ -14,14 +14,15 @@ Plateforme portfolio premium, **bilingue (FR/EN)** et **thème clair/sombre**, c
 - **Projets manuels & épinglage** — ajout de réalisations hors GitHub (ex. assistants vocaux Vapi) et ordre d'affichage contrôlé (`order`).
 - **Bilingue FR / EN** — bouton de langue dans la navbar ; tout le contenu et l'interface sont traduits ; `<html lang>` s'adapte ; choix mémorisé.
 - **Thème clair / sombre** — bouton dans la navbar, palette en variables CSS, sans flash au chargement (anti-FOUC), choix mémorisé.
-- **Hero 3D** — anneau 3D décoratif qui encadre la photo de profil, chargé dynamiquement, désactivé sur mobile et pour `prefers-reduced-motion`.
+- **Hero Orbit** : avatar au centre et anneau de cartes projets en rotation, en CSS et requestAnimationFrame, figé pour `prefers-reduced-motion`.
+- **Projets vedettes** : carrousel avec aperçus GitHub, puis grille filtrable sur la page d'accueil.
 - **Contact direct** — email + bouton **WhatsApp** (`wa.me`) + liens LinkedIn / X / GitHub.
 - **SEO complet** — metadata, Open Graph, Twitter Cards, JSON-LD, `sitemap.xml`, `robots.txt`, favicon dédié.
 - **Performance** — Server Components, ISR, images optimisées, code-splitting.
 
 ## 🧱 Stack technique
 
-Next.js 14 · TypeScript · Tailwind CSS · Framer Motion · React Three Fiber (three.js) · lucide-react · Déploiement Vercel.
+Next.js 14 · TypeScript · Tailwind CSS · Framer Motion · lucide-react · Déploiement Vercel.
 
 ## 🚀 Démarrage
 

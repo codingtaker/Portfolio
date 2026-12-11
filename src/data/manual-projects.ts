@@ -21,6 +21,7 @@ export const manualProjects: Project[] = [
     repoUrl: null,
     liveUrl:
       "https://vapi.ai?demo=true&shareKey=4a092543-ade8-4187-a58a-c54560ba3e8e&assistantId=c1183041-67e2-4064-a679-add1c8e1f0fb",
+    previewUrl: null,
     language: null,
     topics: ["ai", "voice", "vapi", "insurance"],
     stars: 0,
@@ -42,6 +43,7 @@ export const manualProjects: Project[] = [
     repoUrl: null,
     liveUrl:
       "https://vapi.ai?demo=true&shareKey=4a092543-ade8-4187-a58a-c54560ba3e8e&assistantId=fe4ac15b-c4f3-4b4a-8a65-bb0d793d9779",
+    previewUrl: null,
     language: null,
     topics: ["ai", "voice", "vapi", "receptionist"],
     stars: 0,

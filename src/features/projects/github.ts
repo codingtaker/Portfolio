@@ -47,6 +47,10 @@ function normalize(repo: GitHubRepo): Project {
       "No description provided yet, add one on GitHub.",
     repoUrl: repo.html_url,
     liveUrl: homepage,
+    // Le segment daté change à chaque push : l'aperçu se rafraîchit tout seul.
+    previewUrl:
+      override.previewUrl ??
+      `https://opengraph.githubassets.com/${Date.parse(repo.pushed_at)}/${repo.full_name}`,
     language: repo.language,
     topics: repo.topics ?? [],
     stars: repo.stargazers_count,
