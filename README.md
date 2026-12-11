@@ -55,7 +55,7 @@ Tout le contenu vit dans `src/data/` (bilingue : chaque texte traduit est un obj
 6. **`src/data/manual-projects.ts`** — projets **hors GitHub** (démo uniquement).
 7. **`src/i18n/ui.ts`** — libellés de l'interface (navigation, boutons, titres de sections).
 
-Médias : **photo** → `public/assets/images/my-profil.png` · **icône du site** → `public/assets/images/my-icon.png` · **CV** → `public/resume-fr.pdf` et `public/resume-en.pdf`.
+Médias : **photo** → `public/assets/images/my-profil.png` · **icône du site** → `public/assets/images/icon-3d.png` · **CV** → `public/resume-fr.pdf` et `public/resume-en.pdf`.
 
 ## 🌍 Langue & thème
 

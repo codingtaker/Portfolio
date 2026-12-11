@@ -27,7 +27,7 @@ export const profile = {
   resume: { fr: "/resume-fr.pdf", en: "/resume-en.pdf" } as L<string>,
   resumeFileName: { fr: "CV_Benicio_ALLAGLO_FR.pdf", en: "CV_Benicio_ALLAGLO_EN.pdf" } as L<string>,
   avatar: "/assets/images/my-profil.png",
-  siteIcon: "/assets/images/my-icon.png",
+  siteIcon: "/assets/images/icon-3d.png",
 
   // --- Traduits ---
   role: {
@@ -63,17 +63,17 @@ export const profile = {
   },
 
   about: {
-    title: { fr: "À propos de moi", en: "About me" } as L<string>,
+    title: { fr: "Focus. Discipline. Résultats.", en: "Focus. Discipline. Results." } as L<string>,
     paragraphs: {
       fr: [
-        "Je suis Benicio ALLAGLO, développeur Full-Stack Web & Mobile basé à Lomé (Togo). Je renforce continuellement mes compétences en technologies web, data et systèmes intelligents à travers des projets pratiques et des formations ciblées.",
-        "J'ai construit des applications concrètes, d'une plateforme de prêt P2P en architecture micro-services à une application de gestion de bibliothèque en Flutter, et j'interviens aussi bien côté frontend (React.js, Next.js) que backend (Node.js, Express, Python).",
-        "Mon objectif : apporter des solutions techniques robustes et évolutives, m'investir dans la transformation digitale et l'innovation, et progresser vers la Data Engineering. Je suis ouvert aux opportunités, collaborations et missions freelance.",
+        "Je suis Benicio ALLAGLO, développeur Full-Stack Web & Mobile. J'avance avec une règle simple : rester concentré, travailler avec discipline et livrer des résultats concrets.",
+        "Avant d'écrire une ligne de code, je prends le temps de réfléchir, souvent autour d'un café, et je prévois un plan A, un plan B et un plan C. C'est ainsi que j'ai construit une plateforme de prêt P2P en micro-services, une application de bibliothèque en Flutter et des assistants IA, du frontend React et Next.js au backend Node.js et Python.",
+        "Serein face aux imprévus et toujours prêt pour le prochain défi, je vise toujours plus haut : aujourd'hui, la Data Engineering. Je suis ouvert aux opportunités, aux collaborations et aux missions freelance.",
       ],
       en: [
-        "I'm Benicio ALLAGLO, a Full-Stack Web & Mobile developer based in Lomé, Togo. I continuously sharpen my skills in web, data and intelligent-systems technologies through hands-on projects and focused training.",
-        "I've built real applications, from a P2P lending platform on a micro-services architecture to a Flutter library-management app, and I work across the stack, from frontend (React.js, Next.js) to backend (Node.js, Express, Python).",
-        "My goal: deliver robust, scalable technical solutions, contribute to digital transformation and innovation, and grow toward Data Engineering. I'm open to opportunities, collaborations and freelance work.",
+        "I'm Benicio ALLAGLO, a Full-Stack Web & Mobile developer. I follow one simple rule: stay focused, work with discipline and deliver concrete results.",
+        "Before writing a line of code, I take time to think, often over a coffee, and I plan for a plan A, a plan B and a plan C. That's how I built a P2P lending platform on micro-services, a Flutter library app and AI assistants, from React and Next.js frontends to Node.js and Python backends.",
+        "Calm under pressure and always ready for the next challenge, I keep aiming higher: today, Data Engineering. I'm open to opportunities, collaborations and freelance work.",
       ],
     } as L<string[]>,
   },
