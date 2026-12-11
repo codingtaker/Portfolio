@@ -8,9 +8,8 @@ const nextConfig = {
       { protocol: "https", hostname: "opengraph.githubassets.com" },
     ],
   },
-  transpilePackages: ["three"],
   experimental: {
-    optimizePackageImports: ["lucide-react", "@react-three/drei"],
+    optimizePackageImports: ["lucide-react"],
   },
 };
 

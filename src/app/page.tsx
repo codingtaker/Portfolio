@@ -10,15 +10,17 @@ import { fetchFeaturedProjects } from "@/features/projects";
 export const revalidate = 3600;
 
 export default async function HomePage() {
-  const featured = await fetchFeaturedProjects(6);
+  // V2 — les projets vedettes alimentent à la fois l'anneau du hero et la section projets.
+  const featured = await fetchFeaturedProjects(8);
 
   return (
     <>
-      <Hero />
+      <Hero projects={featured} />
+      {/* V2 — les projets passent avant le parcours. */}
+      <FeaturedProjects projects={featured.slice(0, 6)} />
       <About />
       <Skills />
       <Experience />
-      <FeaturedProjects projects={featured} />
       <Contact />
     </>
   );
