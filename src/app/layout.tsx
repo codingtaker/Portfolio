@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Anton, Inter, JetBrains_Mono } from "next/font/google";
 import { profile } from "@/data/profile";
+import { socialLinks } from "@/data/social";
+import { siteUrl } from "@/lib/site";
 import { pick, DEFAULT_LOCALE, DEFAULT_THEME } from "@/i18n/config";
 import { AppProvider } from "@/context/AppContext";
 import { Navbar } from "@/components/layout/Navbar";
@@ -21,7 +23,6 @@ const display = Anton({
   display: "swap",
 });
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
 const role = pick(profile.role, DEFAULT_LOCALE);
 const tagline = pick(profile.tagline, DEFAULT_LOCALE);
 
@@ -48,7 +49,9 @@ export const metadata: Metadata = {
   icons: { icon: profile.siteIcon, shortcut: profile.siteIcon, apple: profile.siteIcon },
   openGraph: {
     type: "website",
-    url: siteUrl,
+    locale: "fr_FR",
+    alternateLocale: "en_US",
+    url: "./", // relatif à la page affichée
     title: `${profile.name} : ${role}`,
     description: tagline,
     siteName: `${profile.name} · Portfolio`,
@@ -84,12 +87,18 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     description: tagline,
     url: siteUrl,
     email: profile.email,
+    image: `${siteUrl}${profile.avatar}`,
+    sameAs: socialLinks.filter((l) => /github|linkedin|twitter/.test(l.icon)).map((l) => l.href),
   };
 
   return (
     <html lang={DEFAULT_LOCALE} className={`${inter.variable} ${mono.variable} ${display.variable} ${DEFAULT_THEME}`}>
       <head>
         <script dangerouslySetInnerHTML={{ __html: noFlashScript }} />
+        {/* Sans JavaScript, tout le contenu reste visible. */}
+        <noscript>
+          <style>{".reveal{opacity:1!important;transform:none!important}"}</style>
+        </noscript>
       </head>
       <body className="font-sans">
         <script
@@ -98,7 +107,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         />
         <AppProvider>
           <Navbar />
-          <main>{children}</main>
+          <main id="main">{children}</main>
           <Footer />
         </AppProvider>
       </body>

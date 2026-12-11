@@ -25,7 +25,9 @@ const config: Config = {
           soft: "#8b7ffd",
           glow: "#a78bfa",
         },
-        cyan: "#22d3ee",
+        cyan: { DEFAULT: "#22d3ee", deep: "#0e7490" },
+        // Texte posé sur un fond orange (contraste 6,6:1, contre 2,8:1 en blanc).
+        ink: "#11121b",
         // V2 — accent principal « orange braise » (CTA, lueurs, carte active).
         ember: {
           DEFAULT: "#ff6b1a",
@@ -33,6 +35,11 @@ const config: Config = {
           glow: "#ffb36b",
           deep: "#c2410c",
         },
+      },
+      // text-ember et text-accent-glow s'adaptent au thème, contrairement aux fonds.
+      textColor: {
+        ember: { DEFAULT: "rgb(var(--ember-text) / <alpha-value>)" },
+        accent: { glow: "rgb(var(--accent-text) / <alpha-value>)" },
       },
       fontFamily: {
         sans: ["var(--font-sans)", "system-ui", "sans-serif"],
@@ -45,6 +52,15 @@ const config: Config = {
         card: "0 8px 30px -12px rgba(0, 0, 0, 0.6)",
       },
       keyframes: {
+        // Sans opacité : le texte du hero est affiché dès la première image.
+        rise: {
+          "0%": { transform: "translateY(20px)" },
+          "100%": { transform: "translateY(0)" },
+        },
+        "fade-in": {
+          "0%": { opacity: "0" },
+          "100%": { opacity: "1" },
+        },
         "fade-up": {
           "0%": { opacity: "0", transform: "translateY(16px)" },
           "100%": { opacity: "1", transform: "translateY(0)" },
@@ -68,6 +84,8 @@ const config: Config = {
         },
       },
       animation: {
+        rise: "rise 0.7s cubic-bezier(0.21, 0.47, 0.32, 0.98) both",
+        "fade-in": "fade-in 0.35s ease-out both",
         "fade-up": "fade-up 0.6s ease-out both",
         float: "float 6s ease-in-out infinite",
         shimmer: "shimmer 3s linear infinite",

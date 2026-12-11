@@ -132,7 +132,7 @@ function ArrowButton({
       type="button"
       aria-label={label}
       onClick={onClick}
-      className="grid h-12 w-12 place-items-center rounded-full border border-ember/60 text-ember transition-colors hover:bg-ember hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ember"
+      className="grid h-12 w-12 place-items-center rounded-full border border-ember/60 text-ember transition-colors hover:bg-ember hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ember"
     >
       {children}
     </button>

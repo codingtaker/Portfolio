@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { motion, useReducedMotion, type MotionProps } from "framer-motion";
 import { ArrowRight, Mail, MapPin } from "lucide-react";
 import { profile } from "@/data/profile";
 import type { Project } from "@/features/projects/types";
@@ -11,12 +10,12 @@ import { useApp } from "@/context/AppContext";
 import { ui } from "@/i18n/ui";
 import { pick } from "@/i18n/config";
 
-const EASE: [number, number, number, number] = [0.21, 0.47, 0.32, 0.98];
+/** Décalage d'une entrée en cascade. Le texte reste lisible avant le JavaScript. */
+const after = (seconds: number) => ({ animationDelay: `${seconds}s` });
 
 /** V2 — Hero « Orbit » : texte à gauche, avatar + anneau de projets à droite. */
 export function Hero({ projects }: { projects: Project[] }) {
   const { locale } = useApp();
-  const reduce = useReducedMotion();
   const [roleIndex, setRoleIndex] = useState(0);
   const roles = pick(profile.hero.rotatingRoles, locale);
 
@@ -24,62 +23,54 @@ export function Hero({ projects }: { projects: Project[] }) {
   const lastName = profile.hero.headline.replace(firstName, "").trim();
 
   useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const id = setInterval(() => setRoleIndex((i) => (i + 1) % roles.length), 2600);
     return () => clearInterval(id);
   }, [roles.length]);
-
-  const rise = (delay: number): MotionProps =>
-    reduce
-      ? {}
-      : {
-          initial: { opacity: 0, y: 24, filter: "blur(8px)" },
-          animate: { opacity: 1, y: 0, filter: "blur(0px)" },
-          transition: { duration: 0.7, delay, ease: EASE },
-        };
 
   return (
     <section
       id="home"
       className="relative flex min-h-screen items-center overflow-hidden pb-16 pt-28"
     >
-      <div className="container-page grid items-center gap-12 lg:grid-cols-[1fr_1.05fr]">
+      <div className="container-page grid grid-cols-1 items-center gap-12 lg:grid-cols-[1fr_1.05fr]">
         {/* ---- Texte ---- */}
         <div>
-          <motion.p {...rise(0.05)} className="text-lg text-muted sm:text-xl">
+          <p className="animate-rise text-lg text-muted sm:text-xl">
             {pick(profile.hero.greeting, locale)}
-          </motion.p>
+          </p>
 
-          <motion.h1
-            {...rise(0.1)}
-            className="title-display mt-1 text-[clamp(3.4rem,9vw,7rem)]"
+          <h1
+            style={after(0.05)}
+            className="title-display animate-rise mt-1 text-[clamp(3.4rem,9vw,7rem)]"
           >
             <span className="gradient-text block">{firstName}</span>
             <span className="ember-text block">{lastName}</span>
-          </motion.h1>
+          </h1>
 
           <div className="mt-4 h-7 font-mono text-base text-accent-glow sm:text-lg">
-            <motion.span
-              key={`${locale}-${roleIndex}`}
-              initial={reduce ? false : { opacity: 0, y: 8 }}
-              animate={{ opacity: 1, y: 0 }}
-            >
+            <span key={`${locale}-${roleIndex}`} className="inline-block animate-fade-in">
               {"// "}
               {roles[roleIndex]}
-            </motion.span>
+            </span>
           </div>
 
-          <motion.p
-            {...rise(0.2)}
-            className="mt-5 max-w-xl text-base leading-relaxed text-muted sm:text-lg"
+          <p
+            style={after(0.1)}
+            className="animate-rise mt-5 max-w-xl text-base leading-relaxed text-muted sm:text-lg"
           >
             {pick(profile.hero.intro, locale)}
-          </motion.p>
+          </p>
 
-          <motion.div {...rise(0.3)} className="mt-8 flex flex-wrap items-center gap-3">
-            <Link href="/#projects" className="btn-primary">
-              {pick(ui.common.viewProjects, locale)} <ArrowRight size={18} />
+          {/* Boutons resserrés sur mobile pour tenir sur une ligne (évite un saut au chargement). */}
+          <div
+            style={after(0.15)}
+            className="animate-rise mt-8 flex flex-wrap items-center gap-2 sm:gap-3"
+          >
+            <Link href="/#projects" className="btn-primary max-sm:px-4 max-[374px]:px-3 max-[374px]:text-[13px]">
+              {pick(ui.common.viewProjects, locale)} <ArrowRight size={18} className="max-[400px]:hidden" />
             </Link>
-            <Link href="/#contact" className="btn-ghost">
+            <Link href="/#contact" className="btn-ghost max-sm:px-4 max-[374px]:px-3 max-[374px]:text-[13px]">
               {pick(ui.hero.contactMe, locale)}
             </Link>
             <a
@@ -89,24 +80,20 @@ export function Hero({ projects }: { projects: Project[] }) {
             >
               <Mail size={18} />
             </a>
-          </motion.div>
+          </div>
 
-          <motion.p
-            {...rise(0.4)}
-            className="mt-6 flex items-center gap-2 text-sm text-muted"
+          <p
+            style={after(0.2)}
+            className="animate-rise mt-6 flex items-center gap-2 text-sm text-muted"
           >
             <MapPin size={16} className="text-ember" /> {profile.location}
-          </motion.p>
+          </p>
         </div>
 
         {/* ---- Orbit ---- */}
-        <motion.div
-          initial={reduce ? false : { opacity: 0, scale: 0.92 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.9, delay: 0.15, ease: EASE }}
-        >
+        <div className="min-w-0">
           <OrbitRing projects={projects} avatar={profile.avatar} alt={profile.name} />
-        </motion.div>
+        </div>
       </div>
     </section>
   );

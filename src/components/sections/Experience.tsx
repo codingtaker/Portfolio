@@ -1,7 +1,6 @@
 "use client";
 
-import { useRef } from "react";
-import { motion, useReducedMotion, useScroll } from "framer-motion";
+import { useEffect, useRef } from "react";
 import { Briefcase, GraduationCap } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { experience, education, type TimelineItem } from "@/data/experience";
@@ -48,12 +47,39 @@ function Timeline({
   items: TimelineItem[];
 }) {
   const { locale } = useApp();
-  const reduce = useReducedMotion();
   const listRef = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({
-    target: listRef,
-    offset: ["start 60%", "end 60%"],
-  });
+  const railRef = useRef<HTMLDivElement>(null);
+
+  // Le rail suit la lecture : 60 % de la hauteur de l'écran sert de repère.
+  useEffect(() => {
+    const list = listRef.current;
+    const rail = railRef.current;
+    if (!list || !rail) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    let raf = 0;
+    const draw = () => {
+      raf = 0;
+      const { top, height } = list.getBoundingClientRect();
+      const progress = (window.innerHeight * 0.6 - top) / height;
+      rail.style.transform = `scaleY(${Math.min(Math.max(progress, 0), 1)})`;
+    };
+    const onScroll = () => {
+      raf ||= requestAnimationFrame(draw);
+    };
+    // N'écoute le défilement que lorsque la liste est à l'écran.
+    const io = new IntersectionObserver(([entry]) => {
+      onScroll();
+      if (entry.isIntersecting) window.addEventListener("scroll", onScroll, { passive: true });
+      else window.removeEventListener("scroll", onScroll);
+    });
+    io.observe(list);
+    return () => {
+      io.disconnect();
+      cancelAnimationFrame(raf);
+      window.removeEventListener("scroll", onScroll);
+    };
+  }, []);
 
   return (
     <div className="mt-14">
@@ -67,9 +93,9 @@ function Timeline({
       {/* Le rail passe au centre de l'icône sur mobile, après les dates sur grand écran. */}
       <div ref={listRef} className="relative mt-6 pb-2 [--rail:19px] md:[--rail:200px]">
         <div aria-hidden="true" className="absolute inset-y-0 left-[--rail] w-0.5 bg-border">
-          <motion.div
+          <div
+            ref={railRef}
             className="h-full origin-top bg-gradient-to-b from-ember to-ember-soft"
-            style={{ scaleY: reduce ? 1 : scrollYProgress }}
           />
         </div>
 

@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { Hero } from "@/components/sections/Hero";
 import { About } from "@/components/sections/About";
 import { SkillPanels } from "@/components/sections/SkillPanels";
@@ -11,6 +12,8 @@ import { buildFacets, fetchFeaturedProjects, fetchProjects } from "@/features/pr
 
 // Revalidate the whole page hourly so freshly pushed GitHub projects show up.
 export const revalidate = 3600;
+
+export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 export default async function HomePage() {
   // V2 — les projets vedettes alimentent à la fois l'anneau du hero et la section projets.

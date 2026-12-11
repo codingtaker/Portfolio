@@ -32,38 +32,31 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   const [locale, setLocaleState] = useState<Locale>(DEFAULT_LOCALE);
   const [theme, setThemeState] = useState<Theme>(DEFAULT_THEME);
 
-  // Hydrate from localStorage on mount.
+  // Reprend les préférences enregistrées. Le script de layout.tsx a déjà posé la
+  // bonne classe et la bonne langue sur <html>, avant le premier affichage.
   useEffect(() => {
-    const savedLocale = localStorage.getItem(LS_LOCALE) as Locale | null;
-    const savedTheme = localStorage.getItem(LS_THEME) as Theme | null;
+    const savedLocale = localStorage.getItem(LS_LOCALE);
+    const savedTheme = localStorage.getItem(LS_THEME);
     if (savedLocale === "fr" || savedLocale === "en") setLocaleState(savedLocale);
     if (savedTheme === "dark" || savedTheme === "light") setThemeState(savedTheme);
   }, []);
 
-  // Reflect locale on <html lang> and persist.
-  useEffect(() => {
-    document.documentElement.lang = locale;
-    localStorage.setItem(LS_LOCALE, locale);
-  }, [locale]);
+  const setLocale = useCallback((next: Locale) => {
+    setLocaleState(next);
+    document.documentElement.lang = next;
+    localStorage.setItem(LS_LOCALE, next);
+  }, []);
 
-  // Reflect theme on <html class> and persist.
-  useEffect(() => {
-    const root = document.documentElement;
-    root.classList.remove("dark", "light");
-    root.classList.add(theme);
-    localStorage.setItem(LS_THEME, theme);
-  }, [theme]);
+  const setTheme = useCallback((next: Theme) => {
+    setThemeState(next);
+    const { classList } = document.documentElement;
+    classList.remove("dark", "light");
+    classList.add(next);
+    localStorage.setItem(LS_THEME, next);
+  }, []);
 
-  const setLocale = useCallback((l: Locale) => setLocaleState(l), []);
-  const setTheme = useCallback((t: Theme) => setThemeState(t), []);
-  const toggleLocale = useCallback(
-    () => setLocaleState((l) => (l === "fr" ? "en" : "fr")),
-    []
-  );
-  const toggleTheme = useCallback(
-    () => setThemeState((t) => (t === "dark" ? "light" : "dark")),
-    []
-  );
+  const toggleLocale = () => setLocale(locale === "fr" ? "en" : "fr");
+  const toggleTheme = () => setTheme(theme === "dark" ? "light" : "dark");
 
   return (
     <AppContext.Provider

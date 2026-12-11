@@ -3,8 +3,7 @@
 @tailwind utilities;
 
 :root {
-  --font-sans: "Inter", system-ui, sans-serif;
-  --font-mono: "JetBrains Mono", monospace;
+  /* Polices : --font-sans, --font-mono et --font-display viennent de next/font (layout.tsx). */
 
   /* Dark theme (default) — RGB triplets for Tailwind alpha support. */
   --bg: 10 10 15;
@@ -15,6 +14,9 @@
   --muted: 138 138 153;
   --glow-1: 109 94 252;
   --glow-2: 34 211 238;
+  /* Accents utilisés comme couleur de texte : foncés en thème clair (contraste AA). */
+  --ember-text: 255 107 26;
+  --accent-text: 167 139 250;
 }
 
 :root.light {
@@ -27,6 +29,8 @@
   --muted: 90 92 110;
   --glow-1: 139 127 253;
   --glow-2: 34 211 238;
+  --ember-text: 178 58 8;
+  --accent-text: 91 75 224;
 }
 
 @layer base {
@@ -43,6 +47,10 @@
       radial-gradient(50rem 50rem at 100% 0%, rgb(var(--glow-2) / 0.08), transparent 55%);
     background-attachment: fixed;
     transition: background-color 0.3s ease, color 0.3s ease;
+  }
+  :focus-visible {
+    outline: 2px solid #ff6b1a;
+    outline-offset: 3px;
   }
   ::selection {
     @apply bg-ember/40 text-fg;
@@ -71,6 +79,9 @@
   .gradient-text {
     @apply bg-gradient-to-r from-accent-soft via-accent-glow to-cyan bg-clip-text text-transparent;
   }
+  .light .gradient-text {
+    @apply from-accent via-accent to-cyan-deep;
+  }
   .chip {
     @apply inline-flex items-center rounded-full border border-border bg-bg-soft px-3 py-1 text-xs font-medium text-muted;
   }
@@ -79,7 +90,7 @@
   }
   /* V2 — CTA principal en orange braise. */
   .btn-primary {
-    @apply btn bg-ember text-white shadow-ember hover:-translate-y-0.5 hover:bg-ember-soft;
+    @apply btn bg-ember text-ink shadow-ember hover:-translate-y-0.5 hover:bg-ember-soft;
   }
   .btn-ghost {
     @apply btn border border-border bg-transparent text-fg hover:border-ember hover:bg-bg-soft;
@@ -95,6 +106,9 @@
   .ember-text {
     @apply bg-gradient-to-r from-ember via-ember-soft to-ember-glow bg-clip-text text-transparent;
   }
+  .light .ember-text {
+    @apply from-ember-deep via-ember-deep to-ember;
+  }
   /* Petit libellé numéroté « 01 — PROJETS ». */
   .eyebrow {
     @apply font-mono text-xs font-medium uppercase tracking-[0.25em] text-ember;
@@ -109,7 +123,28 @@
   }
 }
 
+@layer components {
+  /* Apparition au défilement (voir SectionReveal). */
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.6s ease-out, transform 0.6s cubic-bezier(0.21, 0.47, 0.32, 0.98);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
+
 @layer utilities {
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
   /* Lignes de vitesse manga (à poser en arrière-plan d'un bloc). */
   .speed-lines {
     background-image: repeating-conic-gradient(

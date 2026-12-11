@@ -5,6 +5,7 @@ import { ProjectsView } from "@/components/projects/ProjectsView";
 export const revalidate = 3600;
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/projects" },
   title: "Projets / Projects",
   description:
     "Une vitrine catégorisée et filtrable de mes projets, synchronisée automatiquement depuis GitHub.",

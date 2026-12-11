@@ -1,37 +1,54 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
-import type { ReactNode } from "react";
+import { useEffect, useRef, type ReactNode } from "react";
+import { cn } from "@/lib/utils";
 
 interface SectionRevealProps {
   children: ReactNode;
   className?: string;
+  /** Décalage en secondes, pour enchaîner plusieurs blocs. */
   delay?: number;
-  /** vertical offset in px for the entering animation */
-  y?: number;
+}
+
+/** Un seul observateur partagé par toute la page. */
+let observer: IntersectionObserver | null = null;
+
+function getObserver() {
+  observer ??= new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        entry.target.classList.add("is-visible");
+        observer?.unobserve(entry.target);
+      }
+    },
+    { rootMargin: "0px 0px -60px 0px" }
+  );
+  return observer;
 }
 
 /**
- * Scroll-reveal wrapper. Fades and slides content in once, when it enters the
- * viewport. Automatically disabled for users who prefer reduced motion.
+ * Fait apparaître son contenu une fois, à l'entrée dans l'écran. L'animation est
+ * en CSS (voir `.reveal`) et désactivée pour prefers-reduced-motion.
  */
-export function SectionReveal({
-  children,
-  className,
-  delay = 0,
-  y = 24,
-}: SectionRevealProps) {
-  const reduce = useReducedMotion();
+export function SectionReveal({ children, className, delay = 0 }: SectionRevealProps) {
+  const ref = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const io = getObserver();
+    io.observe(el);
+    return () => io.unobserve(el);
+  }, []);
 
   return (
-    <motion.div
-      className={className}
-      initial={reduce ? false : { opacity: 0, y }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-80px" }}
-      transition={{ duration: 0.6, delay, ease: [0.21, 0.47, 0.32, 0.98] }}
+    <div
+      ref={ref}
+      className={cn("reveal", className)}
+      style={delay ? { transitionDelay: `${delay}s` } : undefined}
     >
       {children}
-    </motion.div>
+    </div>
   );
 }
