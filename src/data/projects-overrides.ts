@@ -13,7 +13,35 @@ import type { ProjectOverride } from "@/features/projects/types";
  */
 export const projectOverrides: Record<string, ProjectOverride> = {
   // Le dépôt de ce site : visible dans Projets, pas dans les vedettes.
-  Portfolio: { excludeFromFeatured: true },
+  Portfolio: {
+    excludeFromFeatured: true,
+    description:
+      "Le code de ce portfolio : Next.js, TypeScript et Tailwind, bilingue français / anglais, avec thème clair et sombre.",
+  },
+
+  "Valentine-website": {
+    title: "Site de Saint-Valentin",
+    description:
+      "Site interactif de Saint-Valentin : carte personnalisée avec le prénom, cœurs animés et musique d'ambiance (Next.js, TypeScript, Tailwind).",
+  },
+
+  "APINOV-MediaInteractive": {
+    title: "APINOV MediaInteractive",
+    description:
+      "Plateforme média interactive pour rapprocher auditeurs et journalistes : avatars virtuels, quiz d'actualité, sondages en direct et accessibilité (sous-titres, langue des signes, langues locales). Projet d'équipe.",
+  },
+
+  "App-crm": {
+    title: "App CRM : Gestion de la relation client",
+    description:
+      "CRM pour une entreprise de vente de boîtes de fruits : gestion des clients et des contacts, suivi des commandes et des ventes, historique des échanges et tableaux de bord (Node.js, Express, EJS, MongoDB).",
+  },
+
+  intelo: {
+    title: "Intelo : Gestion de stock",
+    description:
+      "Application web de gestion de stock en Angular : fiches articles (code, désignation, prix HT et TTC, TVA), gestion des utilisateurs et module de signature.",
+  },
 
   Ia_ideas: {
     title: "IA·Ideas : Idées de startups IA pour l'Afrique",
