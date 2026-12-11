@@ -71,6 +71,8 @@ export interface Project {
   featured: boolean;
   /** Manual display order among featured projects (lower = shown first). */
   order: number;
+  /** Jamais dans les vedettes (ex. le dépôt de ce site). */
+  excludeFromFeatured?: boolean;
   tech: TechCategory[];
   domain: DomainCategory;
   type: ProjectType;
@@ -97,4 +99,6 @@ export interface ProjectOverride {
   previewUrl?: string;
   extraTech?: TechCategory[];
   hidden?: boolean;
+  /** Garde le dépôt dans la liste des projets, mais jamais dans les vedettes. */
+  excludeFromFeatured?: boolean;
 }

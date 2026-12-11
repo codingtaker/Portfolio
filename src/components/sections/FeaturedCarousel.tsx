@@ -14,8 +14,8 @@ import { domainLabels, typeLabels, ui } from "@/i18n/ui";
 import { pick } from "@/i18n/config";
 
 const SWIPE_THRESHOLD = 40;
-/** Défilement automatique : une carte toutes les 5 secondes. */
-const AUTOPLAY_MS = 5000;
+/** Défilement automatique : une carte toutes les 3 secondes. */
+const AUTOPLAY_MS = 3000;
 
 /** Écart le plus court entre une carte et la carte active, en boucle. */
 function loopOffset(index: number, active: number, count: number) {
