@@ -1,73 +1,76 @@
 "use client";
 
-import { Mail, ArrowUpRight, MessageCircle } from "lucide-react";
+import { ArrowUpRight, FileDown, Mail } from "lucide-react";
 import { profile } from "@/data/profile";
 import { socialLinks } from "@/data/social";
+import { CutCard } from "@/components/ui/CutCard";
 import { SectionReveal } from "@/components/ui/SectionReveal";
 import { SocialIcon } from "@/components/ui/SocialIcons";
 import { useApp } from "@/context/AppContext";
 import { ui } from "@/i18n/ui";
 import { pick } from "@/i18n/config";
 
+/** V2 : appel à l'action et canaux de contact directs. */
 export function Contact() {
   const { locale } = useApp();
-  const whatsappUrl = `https://wa.me/${profile.whatsapp}`;
+  const channels = socialLinks.filter((link) => link.handle);
 
   return (
-    <section id="contact" className="container-page scroll-mt-24 py-24">
+    <section id="contact" className="container-page scroll-mt-16 py-24">
       <SectionReveal>
-        <div className="card relative overflow-hidden p-10 text-center sm:p-16">
-          <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-accent/10 via-transparent to-cyan/10" />
-          <div className="relative">
-            <span className="font-mono text-sm uppercase tracking-widest text-accent-glow">
-              {pick(ui.contact.eyebrow, locale)}
-            </span>
-            <h2 className="mt-3 text-3xl font-bold sm:text-4xl">
-              {pick(ui.contact.title, locale)}
-            </h2>
-            <p className="mx-auto mt-4 max-w-xl text-muted">
-              {pick(ui.contact.text, locale)}
-            </p>
+        <CutCard className="bg-ember/60" innerClassName="relative overflow-hidden">
+          <div className="speed-lines pointer-events-none absolute -inset-1/2" />
+          <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-ember/15 via-transparent to-accent/15" />
 
-            <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-              <a href={`mailto:${profile.email}`} className="btn-primary">
-                <Mail size={18} /> {profile.email}
-              </a>
-              <a
-                href={whatsappUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn bg-[#25D366] text-white shadow-glow hover:bg-[#1ebe5b]"
-              >
-                <MessageCircle size={18} /> {pick(ui.contact.whatsapp, locale)}
-              </a>
-              <a
-                href={pick(profile.resume, locale)}
-                download={pick(profile.resumeFileName, locale)}
-                className="btn-ghost"
-              >
-                {pick(ui.contact.downloadCv, locale)} <ArrowUpRight size={18} />
-              </a>
+          <div className="relative grid items-center gap-10 p-6 sm:p-10 lg:grid-cols-[1.1fr_0.9fr] lg:p-14">
+            <div>
+              <span className="eyebrow">{pick(ui.contact.eyebrow, locale)}</span>
+              <h2 className="title-display mt-3 text-4xl !leading-[1.28] sm:text-6xl">
+                {pick(ui.contact.title, locale)}
+              </h2>
+              <p className="mt-4 max-w-xl text-muted">{pick(ui.contact.text, locale)}</p>
+
+              <div className="mt-8 flex flex-wrap gap-3">
+                <a href={`mailto:${profile.email}`} className="btn-primary">
+                  <Mail size={18} /> {pick(ui.hero.emailMe, locale)}
+                </a>
+                <a
+                  href={pick(profile.resume, locale)}
+                  download={pick(profile.resumeFileName, locale)}
+                  className="btn-ghost"
+                >
+                  <FileDown size={18} /> {pick(ui.common.downloadCv, locale)}
+                </a>
+              </div>
             </div>
 
-            {socialLinks.length > 0 && (
-              <div className="mt-8 flex items-center justify-center gap-3">
-                {socialLinks.map((link) => (
+            <ul className="divide-y divide-border border-y border-border">
+              {channels.map((link) => (
+                <li key={link.name}>
                   <a
-                    key={link.name}
                     href={link.href}
-                    target="_blank"
+                    target={link.href.startsWith("mailto:") ? undefined : "_blank"}
                     rel="noopener noreferrer"
-                    aria-label={link.name}
-                    className="rounded-lg border border-border p-2.5 text-muted transition-colors hover:border-accent hover:text-fg"
+                    className="group flex items-center gap-4 py-4 transition-colors hover:text-ember"
                   >
-                    <SocialIcon name={link.icon} className="h-5 w-5" />
+                    <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-border text-muted transition-colors group-hover:border-ember group-hover:text-ember">
+                      <SocialIcon name={link.icon} className="h-5 w-5" />
+                    </span>
+                    <span className="min-w-0 flex-1">
+                      <span className="block text-xs text-muted">{link.name}</span>
+                      <span className="block truncate font-medium">{link.handle}</span>
+                    </span>
+                    <ArrowUpRight
+                      size={18}
+                      aria-hidden="true"
+                      className="shrink-0 text-muted transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-ember"
+                    />
                   </a>
-                ))}
-              </div>
-            )}
+                </li>
+              ))}
+            </ul>
           </div>
-        </div>
+        </CutCard>
       </SectionReveal>
     </section>
   );
