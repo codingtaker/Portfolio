@@ -10,7 +10,7 @@ export function ThemeToggle() {
     <button
       onClick={toggleTheme}
       aria-label={isDark ? "Activer le mode clair" : "Activer le mode sombre"}
-      className="rounded-lg border border-border p-2 text-muted transition-colors hover:border-accent hover:text-fg"
+      className="rounded-full border border-border p-2 text-muted transition-colors hover:border-ember hover:text-fg"
     >
       {isDark ? <Sun size={18} /> : <Moon size={18} />}
     </button>
@@ -23,7 +23,7 @@ export function LanguageToggle() {
     <button
       onClick={toggleLocale}
       aria-label="Changer de langue"
-      className="flex items-center gap-1.5 rounded-lg border border-border px-2.5 py-2 text-xs font-semibold text-muted transition-colors hover:border-accent hover:text-fg"
+      className="flex items-center gap-1.5 rounded-full border border-border px-2.5 py-2 text-xs font-semibold text-muted transition-colors hover:border-ember hover:text-fg"
     >
       <Languages size={16} />
       {locale === "fr" ? "EN" : "FR"}
