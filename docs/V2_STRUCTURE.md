@@ -76,11 +76,11 @@
 
 | Étape | Contenu | Livrable |
 |---|---|---|
-| 0 | **Valider cette structure** | ← on est ici |
+| 0 | **Valider cette structure** | Fait |
 | 1 | Setup V2 : tag v1, branche, palette, polices, tokens, thème | Base visuelle |
 | 2 | Navbar + Hero Orbit | Premier écran |
 | 3 | Projets vedettes + grille | Cœur du site |
 | 4 | Compétences + Parcours | — |
 | 5 | FAQ + Contact + Footer | Site complet |
 | 6 | Responsive, accessibilité, perf, SEO | Version finale |
-| 7 | Merge, tag v2.0.0, déploiement | V2 en ligne |
+| 7 | Merge, tag v2.0.0, déploiement | V2 en ligne sur [benicioallalgo.tech](https://benicioallalgo.tech) |
