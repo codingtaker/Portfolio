@@ -16,7 +16,7 @@ const allLinks: SocialLink[] = [
   },
   {
     name: "LinkedIn",
-    href: "https://www.linkedin.com/in/benicio-allaglo-20b5b4254/",
+    href: "https://www.linkedin.com/in/mensah-benicio-allaglo-85a1a841b/",
     icon: "linkedin",
   },
   { name: "Twitter / X", href: "https://twitter.com/BenicioAllaglo", icon: "twitter" },

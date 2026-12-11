@@ -44,7 +44,7 @@ function normalize(repo: GitHubRepo): Project {
     description:
       override.description ??
       repo.description ??
-      "No description provided yet — add one on GitHub.",
+      "No description provided yet, add one on GitHub.",
     repoUrl: repo.html_url,
     liveUrl: homepage,
     language: repo.language,

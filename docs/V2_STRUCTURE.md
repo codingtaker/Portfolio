@@ -17,7 +17,7 @@
 | Texte | Clair `#F5F5FA` / gris `#8A8A99` (sombre) · Encre `#11121B` (clair) |
 | Titres | Police display condensée (type *Anton* / *Bebas Neue*) en MAJUSCULES |
 | Texte courant | *Inter* — Code/tags : *JetBrains Mono* |
-| Touches manga | Lignes de vitesse, trame (halftone) légère, numéros « 01 / 02 », texte vertical décoratif (ton prénom en katakana : ベニシオ) |
+| Touches manga | Lignes de vitesse, trame (halftone) légère, numéros « 01 / 02 » |
 | Cartes | Coins coupés (style Cyber Bunny) + verre dépoli (glassmorphism, style visuel 1) |
 | Thème clair | **Conservé** (fond V1 `#F8F9FC`) — **sombre par défaut** |
 | Photo | Ton **avatar 3D** actuel (cohérent avec l'esprit 3D) |
@@ -34,7 +34,7 @@
 | 5 | **Compétences** | 5 « panneaux de phase » numérotés : IA · Frontend · Backend · Mobile & Data · Outils | Visuel 2 (phases) |
 | 6 | **Parcours** | Timeline expérience + formation (placée **après** les projets) | — |
 | 7 | **FAQ recruteur** | Accordéon : Disponible ? Remote ? Stack préférée ? Langues ? Freelance ? | Visuel 2 (FAQ) |
-| 8 | **Contact + Footer** | Email, WhatsApp, LinkedIn, GitHub ; grand nom en bas + texte vertical | Visuel 2 (footer) |
+| 8 | **Contact + Footer** | Email, WhatsApp, LinkedIn, GitHub ; grand nom en bas | Visuel 2 (footer) |
 
 ## 3. Composants (fichiers)
 
@@ -44,7 +44,7 @@
 - `components/sections/StatsMarquee.tsx` — chiffres + défilement des technos
 - `components/sections/SkillPanels.tsx` — panneaux de compétences
 - `components/sections/Faq.tsx` — FAQ accordéon
-- `components/ui/MangaDecor.tsx` — lignes de vitesse, trame, texte vertical
+- `components/ui/MangaDecor.tsx` — lignes de vitesse, trame
 - `components/ui/CutCard.tsx` — carte à coins coupés réutilisable
 
 **Refondus** : Navbar, ProjectCard, ProjectGrid, Experience, Contact, Footer, `globals.css`, `tailwind.config.ts` (nouveaux tokens)

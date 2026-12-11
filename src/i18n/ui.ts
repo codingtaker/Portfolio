@@ -12,11 +12,6 @@ export const ui = {
     cv: { fr: "CV", en: "Resume" },
   },
   hero: {
-    available: {
-      fr: "🟢 Disponible pour de nouvelles opportunités",
-      en: "🟢 Available for new opportunities",
-    },
-    portfolio: { fr: "Portfolio", en: "Portfolio" },
     contactMe: { fr: "Me contacter", en: "Contact me" },
     emailMe: { fr: "M'envoyer un e-mail", en: "Send me an email" },
   },
@@ -43,8 +38,8 @@ export const ui = {
     featuredEyebrow: { fr: "Sélection", en: "Selected work" },
     featuredTitle: { fr: "Projets en vedette", en: "Featured projects" },
     featuredSubtitle: {
-      fr: "Synchronisés automatiquement depuis mon GitHub — toujours à jour.",
-      en: "Automatically synced from my GitHub — always up to date.",
+      fr: "Synchronisés automatiquement depuis mon GitHub, toujours à jour.",
+      en: "Automatically synced from my GitHub, always up to date.",
     },
     allProjects: { fr: "Tous les projets", en: "All projects" },
     pageEyebrow: { fr: "Portfolio", en: "Portfolio" },

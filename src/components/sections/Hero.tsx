@@ -42,25 +42,10 @@ export function Hero({ projects }: { projects: Project[] }) {
       id="home"
       className="relative flex min-h-screen items-center overflow-hidden pb-16 pt-28"
     >
-      {/* Texte vertical décoratif (katakana de « Benicio ») */}
-      <span
-        aria-hidden="true"
-        className="vertical-text pointer-events-none absolute right-4 top-1/2 hidden -translate-y-1/2 font-display text-2xl text-fg/15 xl:block"
-      >
-        ベニシオ
-      </span>
-
       <div className="container-page grid items-center gap-12 lg:grid-cols-[1fr_1.05fr]">
         {/* ---- Texte ---- */}
         <div>
-          <motion.div {...rise(0)} className="flex flex-wrap items-center gap-3">
-            <span className="eyebrow">01 — {pick(ui.hero.portfolio, locale)}</span>
-            {profile.available && (
-              <span className="chip">{pick(ui.hero.available, locale)}</span>
-            )}
-          </motion.div>
-
-          <motion.p {...rise(0.05)} className="mt-6 text-lg text-muted sm:text-xl">
+          <motion.p {...rise(0.05)} className="text-lg text-muted sm:text-xl">
             {pick(profile.hero.greeting, locale)}
           </motion.p>
 

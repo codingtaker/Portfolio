@@ -13,7 +13,7 @@ import type { ProjectOverride } from "@/features/projects/types";
  */
 export const projectOverrides: Record<string, ProjectOverride> = {
   Ia_ideas: {
-    title: "IA·Ideas — Idées de startups IA pour l'Afrique",
+    title: "IA·Ideas : Idées de startups IA pour l'Afrique",
     description:
       "Plateforme communautaire pour proposer, voter et faire avancer des idées de startups où l'IA est le cœur du produit (inspirée du MEST AI Program, Accra). Auth GitHub, votes, commentaires, traduction FR/EN par IA et assistant « Développer cette idée » (Groq / Gemini).",
     featured: true,
@@ -25,7 +25,7 @@ export const projectOverrides: Record<string, ProjectOverride> = {
   },
 
   Assistant_IA: {
-    title: "StartupPitch AI — Assistant IA de pitch",
+    title: "StartupPitch AI : Assistant IA de pitch",
     description:
       "Plateforme IA open-source qui aide les entrepreneurs à transformer une idée en pitch prêt pour l'investissement (Lean Canvas, Elevator, Investor Pitch). Multi-fournisseurs LLM, bilingue, export PDF.",
     featured: true,
@@ -36,7 +36,7 @@ export const projectOverrides: Record<string, ProjectOverride> = {
   },
 
   chatbotLBS: {
-    title: "Chatbot LBS — Assistant intelligent",
+    title: "Chatbot LBS : Assistant intelligent",
     description:
       "Chatbot intelligent pour Lomé Business School : il répond aux questions des étudiants et visiteurs 24/7 en langage naturel.",
     featured: true,
