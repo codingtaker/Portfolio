@@ -16,11 +16,9 @@ export function SectionHeading({
   return (
     <SectionReveal className={center ? "text-center" : ""}>
       {eyebrow && (
-        <span className="font-mono text-sm font-medium uppercase tracking-widest text-accent-glow">
-          {eyebrow}
-        </span>
+        <span className="eyebrow">{eyebrow}</span>
       )}
-      <h2 className="mt-2 text-3xl font-bold tracking-tight sm:text-4xl">
+      <h2 className="title-display mt-3 text-4xl !leading-[1.2] sm:text-5xl">
         <span className="gradient-text">{title}</span>
       </h2>
       {subtitle && (

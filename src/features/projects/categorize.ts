@@ -26,6 +26,7 @@ const TECH_RULES: { tech: TechCategory; match: string[] }[] = [
     tech: "AI / ML",
     match: [
       "ai",
+      "ia",
       "ml",
       "machine-learning",
       "deep-learning",
@@ -95,7 +96,7 @@ const LANGUAGE_TECH: Record<string, TechCategory> = {
 const DOMAIN_RULES: { domain: DomainCategory; match: string[] }[] = [
   {
     domain: "Artificial Intelligence",
-    match: ["ai", "ml", "machine-learning", "llm", "nlp", "chatbot", "genai"],
+    match: ["ai", "ia", "ml", "machine-learning", "llm", "nlp", "chatbot", "genai"],
   },
   {
     domain: "Education",
@@ -132,17 +133,21 @@ const TYPE_RULES: { type: ProjectType; match: string[] }[] = [
   { type: "Open Source", match: ["open-source", "oss", "library", "package"] },
 ];
 
+/** Topics entiers + mots du nom, des topics et de la description. */
 function haystack(repo: GitHubRepo): string[] {
-  return [
-    ...repo.topics.map((t) => t.toLowerCase()),
-    repo.name.toLowerCase().replace(/[_-]/g, " "),
-    ...(repo.description ?? "").toLowerCase().split(/\s+/),
-  ];
+  const topics = repo.topics.map((t) => t.toLowerCase());
+  const text = [...topics, repo.name, repo.description ?? ""].join(" ").toLowerCase();
+  return [...topics, ...text.split(/[^\p{L}\p{N}]+/u).filter(Boolean)];
 }
 
+/**
+ * Les mots-clés courts (« ts », « ai », « java »...) doivent correspondre au mot
+ * entier, sinon « débutants » compte comme TypeScript. Les plus longs acceptent
+ * un suffixe (« chatbotLBS », « wallets »).
+ */
 function anyMatch(tokens: string[], targets: string[]): boolean {
   return targets.some((target) =>
-    tokens.some((token) => token === target || token.includes(target))
+    tokens.some((token) => token === target || (target.length >= 5 && token.startsWith(target)))
   );
 }
 

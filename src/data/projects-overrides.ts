@@ -63,7 +63,6 @@ export const projectOverrides: Record<string, ProjectOverride> = {
     featured: true,
     domain: "Productivity",
     type: "Academic",
-    liveUrl: "https://github-production-user-asset-6210df.s3.amazonaws.com/135565779/406744230-74a587dd-91dc-4efe-8086-77b0b0be1369.mp4?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAVCODYLSA53PQK4ZA%2F20260718%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20260718T110415Z&X-Amz-Expires=300&X-Amz-Signature=ac7c52ae32e41345c9c18f2933e7c9631e13b85c4e85582eff7c565a73da7098&X-Amz-SignedHeaders=host&response-content-type=video%2Fmp4",
-    extraTech: ["Mobile"],
+    extraTech: ["Mobile", "Database"],
   },
 };

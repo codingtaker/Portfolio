@@ -60,6 +60,8 @@ export interface Project {
   description: string;
   repoUrl: string | null;
   liveUrl: string | null;
+  /** Image d'aperçu 2:1 (capture fournie, sinon Open Graph GitHub). */
+  previewUrl: string | null;
   language: string | null;
   topics: string[];
   stars: number;
@@ -74,6 +76,13 @@ export interface Project {
   type: ProjectType;
 }
 
+/** Valeurs proposées par les filtres de la grille. */
+export interface ProjectFacets {
+  tech: string[];
+  domain: string[];
+  type: string[];
+}
+
 /** Manual overrides keyed by repo name (see src/data/projects-overrides.ts). */
 export interface ProjectOverride {
   title?: string;
@@ -84,6 +93,8 @@ export interface ProjectOverride {
   domain?: DomainCategory;
   type?: ProjectType;
   liveUrl?: string;
+  /** Capture d'écran dans public/, ex. "/assets/projects/ia-ideas.png". */
+  previewUrl?: string;
   extraTech?: TechCategory[];
   hidden?: boolean;
 }
