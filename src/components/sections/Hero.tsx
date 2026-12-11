@@ -1,144 +1,127 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
-import dynamic from "next/dynamic";
+import { useEffect, useState } from "react";
 import Link from "next/link";
-import Image from "next/image";
-import { motion, useReducedMotion } from "framer-motion";
-import { ArrowRight, Download, MapPin } from "lucide-react";
+import { motion, useReducedMotion, type MotionProps } from "framer-motion";
+import { ArrowRight, Mail, MapPin } from "lucide-react";
 import { profile } from "@/data/profile";
-import { techStack } from "@/data/skills";
+import type { Project } from "@/features/projects/types";
+import { OrbitRing } from "@/components/ui/OrbitRing";
 import { useApp } from "@/context/AppContext";
 import { ui } from "@/i18n/ui";
 import { pick } from "@/i18n/config";
 
-const Hero3D = dynamic(() => import("./Hero3D"), { ssr: false });
+const EASE: [number, number, number, number] = [0.21, 0.47, 0.32, 0.98];
 
-export function Hero() {
+/** V2 — Hero « Orbit » : texte à gauche, avatar + anneau de projets à droite. */
+export function Hero({ projects }: { projects: Project[] }) {
   const { locale } = useApp();
   const reduce = useReducedMotion();
-  const [isLarge, setIsLarge] = useState(false);
   const [roleIndex, setRoleIndex] = useState(0);
   const roles = pick(profile.hero.rotatingRoles, locale);
 
-  useEffect(() => {
-    const mq = window.matchMedia("(min-width: 1024px)");
-    const update = () => setIsLarge(mq.matches);
-    update();
-    mq.addEventListener("change", update);
-    return () => mq.removeEventListener("change", update);
-  }, []);
+  const firstName = profile.firstName;
+  const lastName = profile.hero.headline.replace(firstName, "").trim();
 
   useEffect(() => {
-    const id = setInterval(() => setRoleIndex((i) => (i + 1) % roles.length), 2400);
+    const id = setInterval(() => setRoleIndex((i) => (i + 1) % roles.length), 2600);
     return () => clearInterval(id);
   }, [roles.length]);
 
-  const show3D = useMemo(() => isLarge && !reduce, [isLarge, reduce]);
+  const rise = (delay: number): MotionProps =>
+    reduce
+      ? {}
+      : {
+          initial: { opacity: 0, y: 24, filter: "blur(8px)" },
+          animate: { opacity: 1, y: 0, filter: "blur(0px)" },
+          transition: { duration: 0.7, delay, ease: EASE },
+        };
 
   return (
     <section
       id="home"
-      className="relative flex min-h-screen items-center overflow-hidden pt-24"
+      className="relative flex min-h-screen items-center overflow-hidden pb-16 pt-28"
     >
-      <div className="container-page grid items-center gap-10 lg:grid-cols-[1.1fr_0.9fr]">
+      {/* Texte vertical décoratif (katakana de « Benicio ») */}
+      <span
+        aria-hidden="true"
+        className="vertical-text pointer-events-none absolute right-4 top-1/2 hidden -translate-y-1/2 font-display text-2xl text-fg/15 xl:block"
+      >
+        ベニシオ
+      </span>
+
+      <div className="container-page grid items-center gap-12 lg:grid-cols-[1fr_1.05fr]">
+        {/* ---- Texte ---- */}
         <div>
-          <motion.span
-            initial={reduce ? false : { opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-            className="chip"
-          >
-            {profile.available
-              ? pick(ui.hero.available, locale)
-              : pick(ui.hero.portfolio, locale)}
-          </motion.span>
+          <motion.div {...rise(0)} className="flex flex-wrap items-center gap-3">
+            <span className="eyebrow">01 — {pick(ui.hero.portfolio, locale)}</span>
+            {profile.available && (
+              <span className="chip">{pick(ui.hero.available, locale)}</span>
+            )}
+          </motion.div>
+
+          <motion.p {...rise(0.05)} className="mt-6 text-lg text-muted sm:text-xl">
+            {pick(profile.hero.greeting, locale)}
+          </motion.p>
 
           <motion.h1
-            initial={reduce ? false : { opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.05 }}
-            className="mt-5 text-4xl font-extrabold leading-tight tracking-tight sm:text-6xl"
+            {...rise(0.1)}
+            className="title-display mt-1 text-[clamp(3.4rem,9vw,7rem)]"
           >
-            {pick(profile.hero.greeting, locale)}{" "}
-            <span className="gradient-text">{profile.hero.headline}</span>
+            <span className="gradient-text block">{firstName}</span>
+            <span className="ember-text block">{lastName}</span>
           </motion.h1>
 
-          <div className="mt-3 h-8 text-xl font-semibold text-accent-glow sm:text-2xl">
+          <div className="mt-4 h-7 font-mono text-base text-accent-glow sm:text-lg">
             <motion.span
               key={`${locale}-${roleIndex}`}
               initial={reduce ? false : { opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
-              className="font-mono"
             >
+              {"// "}
               {roles[roleIndex]}
             </motion.span>
           </div>
 
           <motion.p
-            initial={reduce ? false : { opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.15 }}
-            className="mt-5 max-w-xl text-lg text-muted"
+            {...rise(0.2)}
+            className="mt-5 max-w-xl text-base leading-relaxed text-muted sm:text-lg"
           >
             {pick(profile.hero.intro, locale)}
           </motion.p>
 
-          <p className="mt-4 flex items-center gap-2 text-sm text-muted">
-            <MapPin size={16} /> {profile.location}
-          </p>
-
-          <motion.div
-            initial={reduce ? false : { opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.25 }}
-            className="mt-8 flex flex-wrap gap-3"
-          >
-            <Link href="/projects" className="btn-primary">
+          <motion.div {...rise(0.3)} className="mt-8 flex flex-wrap items-center gap-3">
+            <Link href="/#projects" className="btn-primary">
               {pick(ui.common.viewProjects, locale)} <ArrowRight size={18} />
             </Link>
+            <Link href="/#contact" className="btn-ghost">
+              {pick(ui.hero.contactMe, locale)}
+            </Link>
             <a
-              href={pick(profile.resume, locale)}
-              download={pick(profile.resumeFileName, locale)}
-              className="btn-ghost"
+              href={`mailto:${profile.email}`}
+              aria-label={pick(ui.hero.emailMe, locale)}
+              className="grid h-11 w-11 place-items-center rounded-full border border-border text-muted transition-colors hover:border-ember hover:text-ember"
             >
-              <Download size={18} /> {pick(ui.common.downloadCv, locale)}
+              <Mail size={18} />
             </a>
           </motion.div>
 
-          <div className="mt-10 flex flex-wrap gap-2">
-            {techStack.slice(0, 8).map((tech) => (
-              <span key={tech} className="chip font-mono">
-                {tech}
-              </span>
-            ))}
-          </div>
+          <motion.p
+            {...rise(0.4)}
+            className="mt-6 flex items-center gap-2 text-sm text-muted"
+          >
+            <MapPin size={16} className="text-ember" /> {profile.location}
+          </motion.p>
         </div>
 
-        <div className="relative mx-auto aspect-square w-full max-w-sm lg:max-w-md">
-          <div className="absolute inset-0 rounded-full bg-accent/20 blur-3xl" />
-
-          {/* Decorative 3D ring behind the photo (large screens, motion allowed). */}
-          {show3D && (
-            <div className="pointer-events-none absolute inset-0 z-0">
-              <Hero3D />
-            </div>
-          )}
-
-          {/* Profile photo — always visible, centered on top of the 3D ring. */}
-          <div className="relative z-10 flex h-full w-full items-center justify-center">
-            <div className="relative h-56 w-56 overflow-hidden rounded-full border-2 border-accent/40 shadow-glow sm:h-64 sm:w-64 lg:h-72 lg:w-72">
-              <Image
-                src={profile.avatar}
-                alt={profile.name}
-                fill
-                sizes="288px"
-                className="object-cover"
-                priority
-              />
-            </div>
-          </div>
-        </div>
+        {/* ---- Orbit ---- */}
+        <motion.div
+          initial={reduce ? false : { opacity: 0, scale: 0.92 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.9, delay: 0.15, ease: EASE }}
+        >
+          <OrbitRing projects={projects} avatar={profile.avatar} alt={profile.name} />
+        </motion.div>
       </div>
     </section>
   );

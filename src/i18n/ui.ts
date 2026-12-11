@@ -17,6 +17,8 @@ export const ui = {
       en: "🟢 Available for new opportunities",
     },
     portfolio: { fr: "Portfolio", en: "Portfolio" },
+    contactMe: { fr: "Me contacter", en: "Contact me" },
+    emailMe: { fr: "M'envoyer un e-mail", en: "Send me an email" },
   },
   about: { eyebrow: { fr: "Qui suis-je", en: "Who I am" } },
   skills: {
