@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter, JetBrains_Mono } from "next/font/google";
+import { Anton, Inter, JetBrains_Mono } from "next/font/google";
 import { profile } from "@/data/profile";
 import { pick, DEFAULT_LOCALE, DEFAULT_THEME } from "@/i18n/config";
 import { AppProvider } from "@/context/AppContext";
@@ -11,6 +11,13 @@ const inter = Inter({ subsets: ["latin"], variable: "--font-sans", display: "swa
 const mono = JetBrains_Mono({
   subsets: ["latin"],
   variable: "--font-mono",
+  display: "swap",
+});
+// V2 — police display condensée pour les grands titres (esprit manga / affiche).
+const display = Anton({
+  weight: "400",
+  subsets: ["latin"],
+  variable: "--font-display",
   display: "swap",
 });
 
@@ -80,7 +87,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   };
 
   return (
-    <html lang={DEFAULT_LOCALE} className={`${inter.variable} ${mono.variable} ${DEFAULT_THEME}`}>
+    <html lang={DEFAULT_LOCALE} className={`${inter.variable} ${mono.variable} ${display.variable} ${DEFAULT_THEME}`}>
       <head>
         <script dangerouslySetInnerHTML={{ __html: noFlashScript }} />
       </head>
