@@ -39,10 +39,6 @@ export const ui = {
   projects: {
     featuredEyebrow: { fr: "Sélection", en: "Selected work" },
     featuredTitle: { fr: "Projets en vedette", en: "Featured projects" },
-    featuredSubtitle: {
-      fr: "Synchronisés automatiquement depuis mon GitHub, toujours à jour.",
-      en: "Automatically synced from my GitHub, always up to date.",
-    },
     carousel: { fr: "carrousel", en: "carousel" },
     previous: { fr: "Projet précédent", en: "Previous project" },
     next: { fr: "Projet suivant", en: "Next project" },
@@ -100,7 +96,6 @@ export const ui = {
     },
   },
   footer: {
-    built: { fr: "Construit avec Next.js.", en: "Built with Next.js." },
     nav: { fr: "Pied de page", en: "Footer" },
     top: { fr: "Retour en haut", en: "Back to top" },
   },

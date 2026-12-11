@@ -64,7 +64,7 @@ export function Footer() {
 
       <div className="container-page flex items-center justify-between gap-4 py-6 text-sm text-muted">
         <p suppressHydrationWarning>
-          © {new Date().getFullYear()} {profile.name}. {pick(ui.footer.built, locale)}
+          © {new Date().getFullYear()} {profile.name}.
         </p>
         <Link href="/#home" aria-label={pick(ui.footer.top, locale)} className={`${ICON_BUTTON} shrink-0`}>
           <ArrowUp size={18} />

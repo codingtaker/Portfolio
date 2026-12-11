@@ -81,7 +81,7 @@ export const profile = {
   // Chiffres clés affichés sous le hero.
   stats: [
     { value: "18+", label: { fr: "Projets", en: "Projects" } },
-    { value: "4", label: { fr: "Expériences", en: "Roles" } },
+    { value: "4", label: { fr: "Expériences professionnelles", en: "Work experiences" } },
     { value: "3+", label: { fr: "Ans d'expérience", en: "Years of experience" } },
   ] as { value: string; label: L<string> }[],
 
