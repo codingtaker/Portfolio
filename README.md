@@ -1,6 +1,8 @@
 # Portfolio — Benicio ALLAGLO
 
-Plateforme portfolio premium, **bilingue (FR/EN)** et **thème clair/sombre**, construite avec **Next.js 14 (App Router)**, **TypeScript**, **Tailwind CSS** et une **animation 3D légère** (React Three Fiber). Les projets se **synchronisent automatiquement depuis GitHub** et sont catégorisés par technologie, domaine et type.
+Plateforme portfolio premium, **bilingue (FR/EN)** et **thème clair/sombre**, construite avec **Next.js 14 (App Router)**, **TypeScript** et **Tailwind CSS**, avec des animations légères en CSS. Les projets se **synchronisent automatiquement depuis GitHub** et sont catégorisés par technologie, domaine et type.
+
+**Site en ligne :** [benicioallalgo.tech](https://benicioallalgo.tech) · **Version :** 2.0.0
 
 **Auteur :** Benicio ALLAGLO — Développeur Full-Stack Web & Mobile · Lomé, Togo
 **GitHub :** [codingtaker](https://github.com/codingtaker) · **Licence :** MIT
@@ -53,7 +55,7 @@ Tout le contenu vit dans `src/data/` (bilingue : chaque texte traduit est un obj
 6. **`src/data/manual-projects.ts`** — projets **hors GitHub** (démo uniquement).
 7. **`src/i18n/ui.ts`** — libellés de l'interface (navigation, boutons, titres de sections).
 
-Médias : **photo** → `public/assets/images/my-profil.png` · **icône du site** → `public/assets/images/my-icon.png` · **CV** → `public/cv.pdf` (+ `public/cv-en.pdf`).
+Médias : **photo** → `public/assets/images/my-profil.png` · **icône du site** → `public/assets/images/my-icon.png` · **CV** → `public/resume-fr.pdf` et `public/resume-en.pdf`.
 
 ## 🌍 Langue & thème
 
@@ -64,7 +66,7 @@ Gérés par un contexte client léger (`src/context/AppContext.tsx`), persistés
 - Au **build** et toutes les **heures** (ISR `revalidate: 3600`), le site récupère les dépôts via l'API GitHub, exclut les forks/archivés, catégorise (langage + *topics*) puis trie : **vedettes → ordre (`order`) → étoiles → récence**.
 - Sur Vercel, chaque **push** redéploie aussi le site → projets à jour.
 - Rafraîchissement **instantané** sans redéploiement via `.github/workflows/revalidate.yml` (appelle `/api/revalidate`). Ajoutez les secrets `SITE_URL` et `REVALIDATE_SECRET` au dépôt.
-- Pour affiner le classement, ajoutez des **topics** sur vos dépôts — voir **[`GITHUB_TOPICS.md`](./GITHUB_TOPICS.md)**. Descriptions prêtes : **[`PROJECT_DESCRIPTIONS.md`](./PROJECT_DESCRIPTIONS.md)**.
+- Pour affiner le classement, ajoutez des **topics** sur vos dépôts — voir **[`GITHUB_TOPICS.md`](./GITHUB_TOPICS.md)**.
 
 ## ☁️ Déploiement sur Vercel
 
@@ -72,7 +74,7 @@ Gérés par un contexte client léger (`src/context/AppContext.tsx`), persistés
 2. Sur [vercel.com](https://vercel.com) → **Add New → Project** → importez le dépôt (framework détecté : Next.js).
 3. Ajoutez les variables d'environnement :
    - `NEXT_PUBLIC_GITHUB_USERNAME=codingtaker`
-   - `NEXT_PUBLIC_SITE_URL=https://votre-domaine.vercel.app`
+   - `NEXT_PUBLIC_SITE_URL=https://votre-domaine.com`
    - `REVALIDATE_SECRET=<chaîne aléatoire>` (ex. `openssl rand -hex 16`)
    - `GITHUB_TOKEN=<optionnel>`
 4. **Deploy**. Chaque push redéploie automatiquement.
@@ -85,9 +87,9 @@ src/
 ├── app/                # routes, layout, SEO, /api/revalidate
 ├── components/
 │   ├── layout/         # Navbar, Footer
-│   ├── sections/       # Hero (+3D), About, Skills, Experience, Projects, Contact
-│   ├── projects/       # ProjectCard, ProjectGrid, ProjectsView (filtres)
-│   └── ui/             # SectionReveal, SectionHeading, Toggles, icônes
+│   ├── sections/       # Hero, chiffres, projets, À propos, compétences, parcours, FAQ, contact
+│   ├── projects/       # ProjectCard, ProjectGrid, ProjectPreview, ProjectsView (filtres)
+│   └── ui/             # OrbitRing, CutCard, SectionReveal, SectionHeading, Toggles, icônes
 ├── context/            # AppContext (langue + thème)
 ├── i18n/               # config, dictionnaire UI, helpers
 ├── features/projects/  # service GitHub + catégorisation (logique métier)

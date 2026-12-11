@@ -1,6 +1,6 @@
 {
   "name": "benicio-portfolio",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "private": true,
   "description": "Premium developer portfolio platform with automatic GitHub project sync.",
   "scripts": {
