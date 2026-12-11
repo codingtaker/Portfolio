@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
+import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
 import Link from "next/link";
 import { ArrowRight, ChevronLeft, ChevronRight, ExternalLink, Github } from "lucide-react";
 import type { Project } from "@/features/projects/types";
@@ -14,6 +14,8 @@ import { domainLabels, typeLabels, ui } from "@/i18n/ui";
 import { pick } from "@/i18n/config";
 
 const SWIPE_THRESHOLD = 40;
+/** Défilement automatique : une carte toutes les 5 secondes. */
+const AUTOPLAY_MS = 5000;
 
 /** Écart le plus court entre une carte et la carte active, en boucle. */
 function loopOffset(index: number, active: number, count: number) {
@@ -25,8 +27,28 @@ function loopOffset(index: number, active: number, count: number) {
 export function FeaturedCarousel({ projects }: { projects: Project[] }) {
   const { locale } = useApp();
   const [active, setActive] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const [reducedMotion, setReducedMotion] = useState(false);
   const swipeStart = useRef<number | null>(null);
   const count = projects.length;
+  const autoplay = count > 1 && !paused && !reducedMotion;
+
+  useEffect(() => {
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const update = () => setReducedMotion(mq.matches);
+    update();
+    mq.addEventListener("change", update);
+    return () => mq.removeEventListener("change", update);
+  }, []);
+
+  // Repart de zéro à chaque changement de carte, y compris après un clic sur une flèche.
+  useEffect(() => {
+    if (!autoplay) return;
+    const id = window.setTimeout(() => {
+      if (!document.hidden) setActive((i) => (i + 1) % count);
+    }, AUTOPLAY_MS);
+    return () => window.clearTimeout(id);
+  }, [autoplay, active, count]);
 
   const go = (step: number) => setActive((i) => (i + step + count) % count);
 
@@ -55,7 +77,6 @@ export function FeaturedCarousel({ projects }: { projects: Project[] }) {
           <SectionHeading
             eyebrow={pick(ui.projects.featuredEyebrow, locale)}
             title={pick(ui.projects.featuredTitle, locale)}
-            subtitle={pick(ui.projects.featuredSubtitle, locale)}
           />
           <Link href="/projects" className="btn-ghost shrink-0 !py-2.5">
             {pick(ui.projects.allProjects, locale)} <ArrowRight size={16} />
@@ -77,6 +98,13 @@ export function FeaturedCarousel({ projects }: { projects: Project[] }) {
               aria-roledescription={pick(ui.projects.carousel, locale)}
               aria-label={pick(ui.projects.featuredTitle, locale)}
               onKeyDown={onKeyDown}
+              // Pause pendant le survol ou quand le clavier est dans le carrousel.
+              onMouseEnter={() => setPaused(true)}
+              onMouseLeave={() => setPaused(false)}
+              onFocus={() => setPaused(true)}
+              onBlur={(e) => {
+                if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setPaused(false);
+              }}
               className="mt-12"
             >
               {/* Toutes les cartes partagent la même cellule : la plus haute fixe la hauteur. */}
@@ -101,7 +129,7 @@ export function FeaturedCarousel({ projects }: { projects: Project[] }) {
                   <ArrowButton label={pick(ui.projects.previous, locale)} onClick={() => go(-1)}>
                     <ChevronLeft size={20} />
                   </ArrowButton>
-                  <p aria-live="polite" className="min-w-16 text-center font-mono text-sm text-muted">
+                  <p aria-live={autoplay ? "off" : "polite"} className="min-w-16 text-center font-mono text-sm text-muted">
                     <span className="font-semibold text-ember">{active + 1}</span> / {count}
                     <span className="sr-only"> {projects[active].title}</span>
                   </p>
