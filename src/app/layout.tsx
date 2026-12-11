@@ -28,8 +28,8 @@ const tagline = pick(profile.tagline, DEFAULT_LOCALE);
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: `${profile.name} — ${role}`,
-    template: `%s — ${profile.name}`,
+    default: `${profile.name} : ${role}`,
+    template: `%s : ${profile.name}`,
   },
   description: tagline,
   keywords: [
@@ -49,13 +49,13 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     url: siteUrl,
-    title: `${profile.name} — ${role}`,
+    title: `${profile.name} : ${role}`,
     description: tagline,
     siteName: `${profile.name} · Portfolio`,
   },
   twitter: {
     card: "summary_large_image",
-    title: `${profile.name} — ${role}`,
+    title: `${profile.name} : ${role}`,
     description: tagline,
   },
   robots: { index: true, follow: true },

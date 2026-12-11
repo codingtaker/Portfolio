@@ -7,7 +7,7 @@ export const revalidate = 3600;
 export const metadata: Metadata = {
   title: "Projets / Projects",
   description:
-    "Une vitrine catégorisée et filtrable de mes projets — synchronisée automatiquement depuis GitHub.",
+    "Une vitrine catégorisée et filtrable de mes projets, synchronisée automatiquement depuis GitHub.",
 };
 
 export default async function ProjectsPage() {

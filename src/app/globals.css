@@ -107,12 +107,6 @@
   .cut-card {
     clip-path: polygon(16px 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%, 0 16px);
   }
-  /* Texte vertical décoratif (katakana, mots-clés). */
-  .vertical-text {
-    writing-mode: vertical-rl;
-    text-orientation: upright;
-    letter-spacing: 0.3em;
-  }
 }
 
 @layer utilities {

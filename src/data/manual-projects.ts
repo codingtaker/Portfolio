@@ -15,7 +15,7 @@ export const manualProjects: Project[] = [
   {
     id: -1,
     name: "alexa-assurance",
-    title: "AlexaAssurance — Assistante vocale IA",
+    title: "AlexaAssurance : Assistante vocale IA",
     description:
       "Assistante vocale IA pour le secteur de l'assurance : elle répond aux appels, renseigne les clients et qualifie les demandes en langage naturel (Vapi).",
     repoUrl: null,
@@ -36,7 +36,7 @@ export const manualProjects: Project[] = [
   {
     id: -2,
     name: "pauline-receptionniste-corndgood",
-    title: "Pauline v1 — Réceptionniste vocale IA (CorndGood)",
+    title: "Pauline v1 : Réceptionniste vocale IA (CorndGood)",
     description:
       "Réceptionniste vocale IA pour CorndGood : accueil téléphonique automatisé, prise d'informations et orientation des appels en langage naturel (Vapi).",
     repoUrl: null,
