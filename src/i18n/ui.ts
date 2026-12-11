@@ -16,6 +16,7 @@ export const ui = {
     contactMe: { fr: "Me contacter", en: "Contact me" },
     emailMe: { fr: "M'envoyer un e-mail", en: "Send me an email" },
   },
+  stats: { label: { fr: "Chiffres clés et technologies", en: "Key figures and technologies" } },
   about: { eyebrow: { fr: "Qui suis-je", en: "Who I am" } },
   skills: {
     eyebrow: { fr: "Ce que je maîtrise", en: "What I master" },

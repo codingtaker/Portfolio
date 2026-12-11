@@ -76,12 +76,14 @@ export const profile = {
         "My goal: deliver robust, scalable technical solutions, contribute to digital transformation and innovation, and grow toward Data Engineering. I'm open to opportunities, collaborations and freelance work.",
       ],
     } as L<string[]>,
-    stats: [
-      { value: "18+", label: { fr: "Projets sur GitHub", en: "GitHub projects" } },
-      { value: "3+", label: { fr: "Ans d'expérience", en: "Years of experience" } },
-      { value: "4", label: { fr: "Expériences pro", en: "Professional roles" } },
-    ] as { value: string; label: L<string> }[],
   },
+
+  // Chiffres clés affichés sous le hero.
+  stats: [
+    { value: "18+", label: { fr: "Projets", en: "Projects" } },
+    { value: "4", label: { fr: "Expériences", en: "Roles" } },
+    { value: "3+", label: { fr: "Ans d'expérience", en: "Years of experience" } },
+  ] as { value: string; label: L<string> }[],
 
   services: [
     {
