@@ -60,11 +60,25 @@ export function Navbar() {
     return () => observer.disconnect();
   }, [pathname]);
 
+  // Échap ferme le menu mobile.
+  useEffect(() => {
+    if (!open) return;
+    const onKeyDown = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [open]);
+
   const resumeHref = pick(profile.resume, locale);
   const resumeName = pick(profile.resumeFileName, locale);
 
   return (
     <header className="fixed inset-x-0 top-0 z-50 pt-3 sm:pt-4">
+      <a
+        href="#main"
+        className="btn-primary sr-only focus:not-sr-only focus:!absolute focus:left-4 focus:top-4 focus:z-10 focus:!px-5 focus:!py-3"
+      >
+        {pick(ui.common.skipToContent, locale)}
+      </a>
       <nav className="container-page flex items-center justify-between gap-3">
         {/* Logo */}
         <Link
@@ -113,9 +127,9 @@ export function Navbar() {
           <a
             href={resumeHref}
             download={resumeName}
-            className="group hidden items-center gap-2 rounded-full border border-ember/60 px-4 py-2 text-sm font-semibold text-fg transition-colors hover:bg-ember hover:text-white sm:inline-flex"
+            className="group hidden items-center gap-2 rounded-full border border-ember/60 px-4 py-2 text-sm font-semibold text-fg transition-colors hover:bg-ember hover:text-ink sm:inline-flex"
           >
-            <FileDown size={16} className="text-ember transition-colors group-hover:text-white" />
+            <FileDown size={16} className="text-ember transition-colors group-hover:text-ink" />
             {pick(ui.nav.cv, locale)}
           </a>
           <button
@@ -123,6 +137,7 @@ export function Navbar() {
             onClick={() => setOpen((v) => !v)}
             aria-label="Menu"
             aria-expanded={open}
+            aria-controls="mobile-menu"
           >
             {open ? <X size={20} /> : <Menu size={20} />}
           </button>
@@ -131,7 +146,7 @@ export function Navbar() {
 
       {/* Menu mobile */}
       {open && (
-        <div className="container-page mt-2 md:hidden">
+        <div id="mobile-menu" className="container-page mt-2 md:hidden">
           <ul className="glass flex flex-col rounded-2xl p-2 shadow-card">
             {links.map((link) => (
               <li key={link.id}>
@@ -151,7 +166,7 @@ export function Navbar() {
               <a
                 href={resumeHref}
                 download={resumeName}
-                className="mt-1 flex items-center gap-2 rounded-xl bg-ember px-4 py-3 text-sm font-semibold text-white"
+                className="mt-1 flex items-center gap-2 rounded-xl bg-ember px-4 py-3 text-sm font-semibold text-ink"
               >
                 <FileDown size={16} /> {pick(ui.common.downloadCv, locale)}
               </a>

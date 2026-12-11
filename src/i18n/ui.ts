@@ -107,6 +107,9 @@ export const ui = {
   common: {
     viewProjects: { fr: "Voir mes projets", en: "View my work" },
     downloadCv: { fr: "Télécharger le CV", en: "Download resume" },
+    // Commence par le texte visible du bouton (« EN » / « FR »), comme l'exige WCAG 2.5.3.
+    switchLanguage: { fr: "EN, afficher le site en anglais", en: "FR, view the site in French" },
+    skipToContent: { fr: "Aller au contenu", en: "Skip to content" },
     lightMode: { fr: "Mode clair", en: "Light mode" },
     darkMode: { fr: "Mode sombre", en: "Dark mode" },
   },

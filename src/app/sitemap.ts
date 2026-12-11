@@ -1,13 +1,13 @@
 import type { MetadataRoute } from "next";
+import { siteUrl } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const base = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
   const now = new Date();
 
   return [
-    { url: `${base}/`, lastModified: now, changeFrequency: "weekly", priority: 1 },
+    { url: `${siteUrl}/`, lastModified: now, changeFrequency: "weekly", priority: 1 },
     {
-      url: `${base}/projects`,
+      url: `${siteUrl}/projects`,
       lastModified: now,
       changeFrequency: "daily",
       priority: 0.8,

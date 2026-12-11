@@ -1,7 +1,6 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
 import { ChevronDown, Search } from "lucide-react";
 import type { Project, ProjectFacets } from "@/features/projects/types";
 import { ProjectCard } from "./ProjectCard";
@@ -78,7 +77,7 @@ export function ProjectGrid({ projects, facets, initialCount }: ProjectGridProps
               }}
               className={cn(
                 "flex-1 rounded-full px-4 py-2 text-sm font-medium transition-colors",
-                kind === k ? "bg-ember text-white" : "text-muted hover:text-fg"
+                kind === k ? "bg-ember text-ink" : "text-muted hover:text-fg"
               )}
             >
               {kindLabel[k]}
@@ -129,22 +128,18 @@ export function ProjectGrid({ projects, facets, initialCount }: ProjectGridProps
       </p>
 
       {/* grid-cols-1 = minmax(0, 1fr) : empêche un titre long d'élargir la page sur mobile. */}
-      <motion.div layout className="mt-4 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        <AnimatePresence mode="popLayout">
-          {visible.map((project) => (
-            <motion.div
-              key={project.id}
-              layout
-              initial={{ opacity: 0, scale: 0.96 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.96 }}
-              transition={{ duration: 0.25 }}
-            >
-              <ProjectCard project={project} />
-            </motion.div>
-          ))}
-        </AnimatePresence>
-      </motion.div>
+      <div className="mt-4 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {visible.map((project, i) => (
+          <div key={project.id} className="animate-fade-in">
+            {/* Page Projets : titre en h2, et première rangée visible dès l'arrivée. */}
+            <ProjectCard
+              project={project}
+              as={initialCount ? "h3" : "h2"}
+              priority={!initialCount && i < 3}
+            />
+          </div>
+        ))}
+      </div>
 
       {hiddenCount > 0 && (
         <div className="mt-10 text-center">

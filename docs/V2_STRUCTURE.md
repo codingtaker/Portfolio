@@ -61,7 +61,7 @@
 
 ## 5. Technique & performance
 
-- Next.js 14, TypeScript, Tailwind, Framer Motion (inchangés)
+- Next.js 14, TypeScript, Tailwind (inchangés) ; animations en CSS, sans Framer Motion depuis l'étape 6
 - Animations respectant `prefers-reduced-motion` ; sur mobile, l'anneau devient un carrousel horizontal
 - Cibles : Lighthouse 95+ (perf, a11y, SEO, best practices)
 

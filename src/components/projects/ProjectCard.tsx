@@ -12,7 +12,15 @@ import { pick } from "@/i18n/config";
 const ICON_LINK =
   "rounded-full border border-border p-2 text-muted transition-colors hover:border-ember hover:text-ember";
 
-export function ProjectCard({ project }: { project: Project }) {
+interface ProjectCardProps {
+  project: Project;
+  /** Charge l'aperçu sans attendre (carte visible dès l'arrivée). */
+  priority?: boolean;
+  /** Niveau du titre, selon la hiérarchie de la page. */
+  as?: "h2" | "h3";
+}
+
+export function ProjectCard({ project, priority, as: Heading = "h3" }: ProjectCardProps) {
   const { locale } = useApp();
 
   return (
@@ -20,6 +28,7 @@ export function ProjectCard({ project }: { project: Project }) {
       <CutCard className="h-full group-hover:bg-ember/70" innerClassName="flex flex-col">
         <ProjectPreview
           project={project}
+          priority={priority}
           sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 360px"
         />
 
@@ -27,9 +36,9 @@ export function ProjectCard({ project }: { project: Project }) {
           <p className="truncate font-mono text-[11px] uppercase tracking-wider text-ember">
             {pick(typeLabels[project.type], locale)} · {pick(domainLabels[project.domain], locale)}
           </p>
-          <h3 className="mt-2 line-clamp-2 text-lg font-semibold leading-snug" title={project.title}>
+          <Heading className="mt-2 line-clamp-2 text-lg font-semibold leading-snug" title={project.title}>
             {project.title}
-          </h3>
+          </Heading>
           <div className="mt-2 flex-1">
             <p className="line-clamp-3 text-sm text-muted">{project.description}</p>
           </div>

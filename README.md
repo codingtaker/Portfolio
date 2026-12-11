@@ -1,6 +1,6 @@
 # Portfolio — Benicio ALLAGLO
 
-Plateforme portfolio premium, **bilingue (FR/EN)** et **thème clair/sombre**, construite avec **Next.js 14 (App Router)**, **TypeScript**, **Tailwind CSS**, **Framer Motion** et une **animation 3D légère** (React Three Fiber). Les projets se **synchronisent automatiquement depuis GitHub** et sont catégorisés par technologie, domaine et type.
+Plateforme portfolio premium, **bilingue (FR/EN)** et **thème clair/sombre**, construite avec **Next.js 14 (App Router)**, **TypeScript**, **Tailwind CSS** et une **animation 3D légère** (React Three Fiber). Les projets se **synchronisent automatiquement depuis GitHub** et sont catégorisés par technologie, domaine et type.
 
 **Auteur :** Benicio ALLAGLO — Développeur Full-Stack Web & Mobile · Lomé, Togo
 **GitHub :** [codingtaker](https://github.com/codingtaker) · **Licence :** MIT
@@ -22,7 +22,7 @@ Plateforme portfolio premium, **bilingue (FR/EN)** et **thème clair/sombre**, c
 
 ## 🧱 Stack technique
 
-Next.js 14 · TypeScript · Tailwind CSS · Framer Motion · lucide-react · Déploiement Vercel.
+Next.js 14 · TypeScript · Tailwind CSS · lucide-react · Déploiement Vercel.
 
 ## 🚀 Démarrage
 

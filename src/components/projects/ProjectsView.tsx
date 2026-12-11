@@ -19,6 +19,7 @@ export function ProjectsView({
   return (
     <div className="container-page min-h-screen scroll-mt-24 pb-24 pt-32">
       <SectionHeading
+        as="h1"
         eyebrow={pick(ui.projects.pageEyebrow, locale)}
         title={pick(ui.projects.pageTitle, locale)}
         subtitle={pick(ui.projects.pageSubtitle, locale)}

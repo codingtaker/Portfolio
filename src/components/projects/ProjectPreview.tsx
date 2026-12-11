@@ -9,6 +9,7 @@ interface ProjectPreviewProps {
   project: Project;
   /** Attribut `sizes` de next/image, selon la largeur de la carte. */
   sizes: string;
+  priority?: boolean;
   className?: string;
 }
 
@@ -17,7 +18,7 @@ interface ProjectPreviewProps {
  * Sans image (projet hors GitHub) ou si elle ne charge pas, une couverture
  * graphique prend le relais.
  */
-export function ProjectPreview({ project, sizes, className }: ProjectPreviewProps) {
+export function ProjectPreview({ project, sizes, priority, className }: ProjectPreviewProps) {
   const [failed, setFailed] = useState(false);
 
   return (
@@ -28,6 +29,7 @@ export function ProjectPreview({ project, sizes, className }: ProjectPreviewProp
           alt=""
           fill
           sizes={sizes}
+          priority={priority}
           onError={() => setFailed(true)}
           className="object-cover transition-transform duration-500 group-hover:scale-[1.03] dark:brightness-90"
         />
