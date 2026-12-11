@@ -90,10 +90,20 @@ export const ui = {
       fr: "Je suis ouvert aux opportunités, collaborations et missions freelance. Écrivez-moi par email ou sur WhatsApp.",
       en: "I'm open to opportunities, collaborations and freelance work. Reach me by email or on WhatsApp.",
     },
-    whatsapp: { fr: "Écrire sur WhatsApp", en: "Message on WhatsApp" },
-    downloadCv: { fr: "Télécharger le CV", en: "Download resume" },
   },
-  footer: { built: { fr: "Construit avec Next.js.", en: "Built with Next.js." } },
+  faq: {
+    eyebrow: { fr: "Questions fréquentes", en: "Frequently asked" },
+    title: { fr: "L'essentiel pour recruter", en: "Hiring essentials" },
+    subtitle: {
+      fr: "Des réponses rapides avant de travailler ensemble.",
+      en: "Quick answers before we work together.",
+    },
+  },
+  footer: {
+    built: { fr: "Construit avec Next.js.", en: "Built with Next.js." },
+    nav: { fr: "Pied de page", en: "Footer" },
+    top: { fr: "Retour en haut", en: "Back to top" },
+  },
   common: {
     viewProjects: { fr: "Voir mes projets", en: "View my work" },
     downloadCv: { fr: "Télécharger le CV", en: "Download resume" },

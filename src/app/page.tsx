@@ -5,6 +5,7 @@ import { StatsMarquee } from "@/components/sections/StatsMarquee";
 import { Experience } from "@/components/sections/Experience";
 import { FeaturedCarousel } from "@/components/sections/FeaturedCarousel";
 import { ExploreProjects } from "@/components/sections/ExploreProjects";
+import { Faq } from "@/components/sections/Faq";
 import { Contact } from "@/components/sections/Contact";
 import { buildFacets, fetchFeaturedProjects, fetchProjects } from "@/features/projects";
 
@@ -27,6 +28,7 @@ export default async function HomePage() {
       <About />
       <SkillPanels />
       <Experience />
+      <Faq />
       <Contact />
     </>
   );
