@@ -63,9 +63,9 @@ Gérés par un contexte client léger (`src/context/AppContext.tsx`), persistés
 
 ## 🔄 Synchro GitHub & catégorisation
 
-- Au **build** et toutes les **heures** (ISR `revalidate: 3600`), le site récupère les dépôts via l'API GitHub, exclut les forks/archivés, catégorise (langage + *topics*) puis trie : **vedettes → ordre (`order`) → étoiles → récence**.
+- Au **build** et toutes les **heures** (ISR `revalidate: 3600`), le site récupère les dépôts via l'API GitHub, exclut les forks/archivés, catégorise (langage + *topics*) puis trie du plus récent au plus ancien (date de création). Les vedettes sont les 6 dépôts les plus récents.
 - Sur Vercel, chaque **push** redéploie aussi le site → projets à jour.
-- Rafraîchissement **instantané** sans redéploiement via `.github/workflows/revalidate.yml` (appelle `/api/revalidate`). Ajoutez les secrets `SITE_URL` et `REVALIDATE_SECRET` au dépôt.
+- Rafraîchissement **instantané** sans redéploiement : `POST /api/revalidate?secret=<REVALIDATE_SECRET>`.
 - Pour affiner le classement, ajoutez des **topics** sur vos dépôts — voir **[`GITHUB_TOPICS.md`](./GITHUB_TOPICS.md)**.
 
 ## ☁️ Déploiement sur Vercel
@@ -78,7 +78,6 @@ Gérés par un contexte client léger (`src/context/AppContext.tsx`), persistés
    - `REVALIDATE_SECRET=<chaîne aléatoire>` (ex. `openssl rand -hex 16`)
    - `GITHUB_TOKEN=<optionnel>`
 4. **Deploy**. Chaque push redéploie automatiquement.
-5. *(Optionnel)* Ajoutez les secrets `SITE_URL` et `REVALIDATE_SECRET` au dépôt GitHub pour activer le rafraîchissement instantané.
 
 ## 🗂️ Structure
 
